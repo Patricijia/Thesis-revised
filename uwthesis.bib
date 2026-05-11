@@ -1,76 +1,103 @@
- 
-Bibtex (bib) file for the thesis style document.
- 
-@string{Knuth="Donald E. Knuth"}
- 
-@book{book,
-   author = knuth,
-   title = "The {\TeX} book",
-   publisher = "Addison-Wesley",
-   year = 1984}
- 
-@book{Tbook,
-   author = knuth,
-   title = "{\TeX}: The Program",
-   publisher = "Addison-Wesley",
-   year = 1986}
- 
-@book{Metafont,
-   author = knuth,
-   title = "The Metafont book",
-   publisher = "Addison-Wesley",
-   year = 1986}
- 
-@book{CMT,
-   author = knuth,
-   title = "Computer Modern Typefaces",
-   publisher = "Addison-Wesley",
-   year = 1986}
- 
-@book{Lbook,
-   author = "Leslie Lamport",
-   title = "{\LaTeX}: A Document Preparation System",
-   edition = "2nd",
-   publisher = "Addison-Wesley",
-   year = 1994}
- 
-@book{companion,
-   author = "M{ichel} Goossens and F{rank} Mittelbach and A{lexander} Samarin",
-   title = "The {\LaTeX} Companion",
-   publisher = "Addison-Wesley",
-   year = 1994}
- 
-@article{TUG:h-l,
-  author = "Editor",
-  title = "Hyphenation Exception Log",
-  journal = "TUGboat",
-  volume = 7,
-  number = 3,
-  year = 1986,
-  pages = "145"}
- 
- 
-@book{Hamlet,
-   author = "William Shakespeare",
-   title = "Hamlet",
-   publisher = "F.S.~Crofts~\&~Co., Inc.",
-   address = "NY",
-   year = 1946,
-   note = "Act~I, Scene~3, Lines~70-72, are apropos."}
- 
-Following author fields is not standard
-@book{JTeX,
-   author = "{Spivak, M.D., Ph.D.}",
-   title = "The Joy of {\TeX}",
-   publisher = "American Mathematical Society",
-   address = "RI",
-   year = 1986}
- 
-@book{PCTeX,
-   author = "{Spivak, M.D., Ph.D.}",
-   title = "PC{\TeX}\ Manual",
-   publisher = "Personal {\TeX}, Inc.",
-   address = "CA",
-   year = 1985}
- 
- 
+%% =========================================================================
+%% Bibliography for the GIF Accessibility / on-device captioning thesis.
+%%
+%% TODO: Fill in the real entries below. The keys listed are the ones
+%% already cited in the body (uwthesis.tex) and the ones recommended by
+%% the review pass. Replace each placeholder with a verified citation
+%% drawn from the original source.
+%% =========================================================================
+
+%% ----- Cited in the body, must be filled in -----
+
+@article{bhatnagar2021,
+  author  = {Bhatnagar, Apoorva and Chen, Min},
+  title   = {{TODO: title of the GIF Accessibility / CNN-LSTM browser-extension paper}},
+  journal = {TODO},
+  year    = {2021},
+  note    = {Baseline GIF accessibility extension (CNN-LSTM, cloud API).}
+}
+
+@inproceedings{li2016tgif,
+  author    = {Li, Yuncheng and Song, Yale and Cao, Liangliang and Tetreault, Joel
+               and Goldberg, Larry and Jaimes, Alejandro and Luo, Jiebo},
+  title     = {{TGIF}: A New Dataset and Benchmark on Animated {GIF} Description},
+  booktitle = {Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2016}
+}
+
+@book{wohlin2012experimentation,
+  author    = {Wohlin, Claes and Runeson, Per and H{\"o}st, Martin and Ohlsson, Magnus C.
+               and Regnell, Bj{\"o}rn and Wessl{\'e}n, Anders},
+  title     = {Experimentation in Software Engineering},
+  publisher = {Springer},
+  year      = {2012}
+}
+
+@misc{quora_gif_size,
+  author       = {{Quora contributors}},
+  title        = {{TODO: typical animated-GIF file size on the web}},
+  year         = {0000},
+  note         = {URL and access date pending verification},
+  howpublished = {\url{TODO}}
+}
+
+%% ----- Recommended additions (cite these where the body currently asserts
+%% facts without a citation). Remove any you decide not to use. -----
+
+@techreport{who2019,
+  author      = {{World Health Organization}},
+  title       = {World Report on Vision},
+  institution = {World Health Organization},
+  year        = {2019}
+}
+
+@misc{webaim2026,
+  author       = {{WebAIM}},
+  title        = {The {WebAIM} Million: Annual Accessibility Analysis of the Top 1{,}000{,}000 Home Pages},
+  year         = {2026},
+  howpublished = {\url{https://webaim.org/projects/million/}}
+}
+
+@book{nielsen1993,
+  author    = {Nielsen, Jakob},
+  title     = {Usability Engineering},
+  publisher = {Morgan Kaufmann},
+  year      = {1993}
+}
+
+@book{card1983,
+  author    = {Card, Stuart K. and Moran, Thomas P. and Newell, Allen},
+  title     = {The Psychology of Human--Computer Interaction},
+  publisher = {Lawrence Erlbaum Associates},
+  year      = {1983}
+}
+
+@inproceedings{kim2024igvlm,
+  author    = {Kim, Wonkyun and Choi, Changin and Lee, Wonseok and Rhee, Wonjong},
+  title     = {An Image Grid Can Be Worth a Video: Zero-shot Video Question Answering
+               Using a {VLM}},
+  booktitle = {arXiv:2403.18406},
+  year      = {2024}
+}
+
+@article{zhang2023llovi,
+  author  = {Zhang, Ce and Lu, Taixi and Islam, Md Mohaiminul and Wang, Ziyang
+             and Yu, Shoubin and Bansal, Mohit and Bertasius, Gedas},
+  title   = {A Simple {LLM} Framework for Long-Range Video Question-Answering},
+  journal = {arXiv:2312.17235},
+  year    = {2023}
+}
+
+@misc{laurencon2024idefics3,
+  author       = {Lauren\c{c}on, Hugo and Marafioti, Andr{\'e}s and Sanh, Victor and Tronchon, L{\'e}o},
+  title        = {Building and Better Understanding Vision-Language Models: Insights and Future Directions},
+  year         = {2024},
+  howpublished = {\url{TODO: arXiv link to Idefics3 / SmolVLM release}}
+}
+
+@inproceedings{smith2007tesseract,
+  author    = {Smith, Ray},
+  title     = {An Overview of the {Tesseract OCR} Engine},
+  booktitle = {Proceedings of the Ninth International Conference on Document Analysis and Recognition (ICDAR)},
+  year      = {2007}
+}

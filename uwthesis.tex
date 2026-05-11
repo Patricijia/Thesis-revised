@@ -123,6 +123,16 @@
 
 \setcounter{page}{-1}
 \abstract{%
+% TODO: Write the abstract (200--300 words). Suggested arc:
+% problem (GIFs on the web routinely lack alt text) -> approach
+% (three deployable configurations: CNN-LSTM 16.8M / WASM,
+% ViT-GPT2 TGIF-FT 278M / WebGPU, SmolVLM TGIF-FT 256M / WebGPU-fp32)
+% -> headline numbers (Apoorva baseline 47s -> ViT-GPT2 7.2s page time;
+% SmolVLM TGIF-FT leads on every caption-quality metric but takes
+% ~3 minutes per 10-GIF page) -> headline finding (parameter count is
+% a poor predictor of latency in this regime; backend and input layout
+% dominate; the "OCR shadow" effect makes auxiliary work free under
+% expensive captioners).
 TO BE ADDED
 }
  
@@ -144,6 +154,10 @@ TO BE ADDED
 \thispagestyle{plain}
 %
 \begin{glossary}
+% TODO: Either populate the glossary with the technical terms used in
+% this thesis (BLEU, ROUGE-L, METEOR, CIDEr, ARIA, WASM, WebGPU, ONNX,
+% LoRA, Idefics3, SigLIP, OCR, VLM, TGIF, IG-VLM) or remove the
+% Glossary chapter entirely.
 \item[argument] TO BE ADDED
 
 \end{glossary}
@@ -159,7 +173,7 @@ TO BE ADDED
 
 \chapter{Introduction}
 \section{Introduction to the problem}
-	Access to information is integral to freedom of expression and essential for promoting the rule of law and building trust. Many human rights organizations, such as UNESCO, promote the rights and values of information access outlined in Article 19 of the Universal Declaration of Human Rights. This fundamental human right encompasses both the physical and virtual worlds, including the World Wide Web. However, access to information on the World Wide Web differs for visually impaired people. It can be challenging due to slow web accessibility readers, poorly developed websites, and inaccessible website designs. In addition, video and image content, including GIFs (Graphics Interchange Format), often lack alt text or ARIA labels for screen readers, preventing visually impaired individuals from accessing the information. According to statistics, the World Health Organization estimates that "285 million people are estimated to be visually impaired worldwide: 39 million are blind, and 246 million have low vision." That's a large and significant population of users who are missed out on by poorly coded websites, almost the same size as the population of the United States of America.
+	Access to information is a fundamental human right, recognised in Article 19 of the Universal Declaration of Human Rights and reaffirmed by international bodies including UNESCO. The principle extends to the World Wide Web, yet web content remains unevenly accessible to people with visual impairments. The World Health Organization estimates that at least 2.2 billion people live with a near or distance vision impairment, of whom 43 million are blind. For these users, web accessibility depends on the availability of textual alternatives --- particularly ARIA labels and alt text --- that screen readers can render as speech. Image and video content, including animated GIFs (Graphics Interchange Format), frequently lack such alternatives, leaving a significant fraction of multimedia content effectively invisible to assistive technologies.
 \section{Problem description}
     Recent breakthroughs in large language models have improved access to information on the World Wide Web and the usability of screen readers. According to WebAIM, the prevalence of ARIA labels and descriptions increased 28\% in just the last year. Home pages averaged 31.4 aria-label, aria-labelledby, or aria-describedby attributes in 2026, compared to 25 in 2025. The increase in ARIA labeling may partly reflect the growing use of AI-assisted front-end development and AI generative tools. However, the core issue is not whether AI can describe images, but whether the descriptions are meaningful, trustworthy, and responsive to the actual needs of blind and low-vision users, and crucially, whether they can be delivered fast enough. The constraints of the web environment necessitate minimal resource consumption to maintain prompt responses to user input. Thus, larger AI model integration may negatively affect web response time and introduce a significant quality-versus-latency trade-off for accessibility readers. The aggregate latency of AI inference typically exceeds the acceptable threshold for user-facing applications, generally agreed to be around 100–200 milliseconds to preserve natural interaction perception.
 \section{Previous work on the problem}
@@ -169,11 +183,11 @@ One such AI-generated ARIA label study was conducted by the Computing \& Softwar
 
 Another aspect of this thesis is the latency constraints imposed by integrating AI into accessibility systems. AI-powered screen readers and assistive voice agents require responses within 300–500ms to maintain natural interaction; a threshold grounded in cognitive psychology research on conversational timing. This constraint is particularly demanding because LLM inference alone accounts for approximately 70\% of total pipeline latency in real-time AI systems. Research by Barros et al. further confirms that foundational AI models are computationally intensive and highly sensitive to inference latency, frequently surpassing acceptable thresholds for real-time services. Since GIF captioning embedded in a browser extension constitutes a real-time accessibility service, the tension between model capability and inference speed is central to this thesis.
 
-Existing research treats model latency and caption quality as separate optimization targets; yet for user-facing applications, both dimensions must be considered jointly, as latency-accuracy trade-offs directly determine whether a system is viable in production
+Existing research treats model latency and caption quality as separate optimisation targets; yet for user-facing applications, both dimensions must be considered jointly, as latency--accuracy trade-offs directly determine whether a system is viable in production.
 
 \section{Project Objective}
 
-This project lies at the intersection of system latency and the trade-offs between AI-generated GIF caption quality. It aims to explore how model size affects system latency. The assumption is that larger models, which produce higher-quality GIF captions, have disproportionately high latency. Meanwhile, small and compact models can caption GIFs in a timely manner, albeit at the expense of caption quality. These assumptions enable the exploration of the optimal model size for the accessibility reader system, ensuring that GIF descriptions are meaningful and delivered fast enough for the user. The table below illustrates these assumptions and research questions that might not only find the best model for usability but also answer the question is it possible for complex VLMs to be more efficient and accurate than basic CNN - LSTM models.
+This project sits at the intersection of system latency and AI-generated caption quality for GIF accessibility. It investigates how model size affects system latency. The working assumption is that larger models, which produce higher-quality GIF captions, incur disproportionately high latency, while small and compact models can caption GIFs in a timely manner at the expense of caption quality. Examining these assumptions enables a search for the most appropriate model size for an accessibility reader, ensuring that GIF descriptions are both meaningful and delivered fast enough for the user. Table~\ref{tab:research_questions} summarises the motivating assumptions and the two research questions. Together they ask not only which model is most usable for in-browser GIF accessibility, but also whether a compact vision-language model can simultaneously outperform a CNN-LSTM baseline on caption quality while remaining competitive on latency.
 \begin{table}[ht]
 \centering
 \caption{Research Questions}
@@ -195,24 +209,21 @@ This project also aims to improve a browser extension that generates GIF caption
 
 
 
-% ==========   https://arxiv.org/html/2504.03708v1$
-% ==========  https://webaim.org/projects/million/$
-
 \chapter{Related Works and Background}
 
-This work relies heavily on the GIF Accessibility extension developed by Apoorva Bhatnagar and Min Chen. The original system uses a CNN-LSTM architecture to generate descriptive texts for GIF images. It outperformed the state-of-the-art Tumblr-GIF research with 7\% improvement over BLEU accuracy metric, 6\% improvement over ROUGE, and 10\% improvement over METEOR. Despite being the benchmark system for GIF captioning, it has some areas for improvement. 
+This work builds directly on the GIF Accessibility browser extension introduced by Bhatnagar and Chen, which uses a CNN-LSTM architecture to generate descriptive captions for animated GIFs. On the TGIF benchmark, the system reported relative gains of 7\% in BLEU, 6\% in ROUGE, and 10\% in METEOR over the strongest prior results, establishing it as the de facto baseline for browser-based GIF captioning. Despite this position as the benchmark system, the original extension has several areas for improvement.
 
-  The existing system exhibits a critical latency problem: the time from page load to accessibility-ready output is 40 seconds. This exceeds the 2-second threshold considered acceptable for web interactions, making the tool impractical for real-world screen reader use. Recent advances in local model inference address this problem on multiple fronts which includes running models on-device eliminates cloud round-trip latency, reduces per-inference cost, and removes the privacy risks associated with transmitting user browsing data to external servers. In addition, Newly released vision-language models (VLMs) present an opportunity to revisit GIF captioning, offering the potential to improve caption accuracy beyond what earlier CNN-LSTM architectures could achieve. Together, these developments motivate a re-evaluation of the captioning pipeline, finding the optimal solution for the GIF captions quality and systems latency.
+  The most pressing issue is latency: the time from page load to accessibility-ready output is approximately 47 seconds. This exceeds the 2-second threshold widely considered acceptable for web interactions by more than an order of magnitude, making the tool impractical for real-world screen-reader use. Recent advances in local model inference address this problem on multiple fronts. Running models on-device eliminates cloud round-trip latency, reduces per-inference cost, and removes the privacy risks associated with transmitting user browsing data to external servers. In addition, newly released vision-language models (VLMs) present an opportunity to revisit GIF captioning, offering the potential to improve caption accuracy beyond what earlier CNN-LSTM architectures could achieve. Together, these developments motivate a re-evaluation of the captioning pipeline in search of the best joint operating point on caption quality and system latency.
 
 \section{On-Device Inference for Low-Latency Captioning}
 
-Due to utilization of AI and Cloud services the GIF accessibility extension exceeds the industry threshold 20 times to load 10 GIF captions. This latency challenge is not unique to this system. The W3C have been coming with the ways to reduce latency in real time systems. The W3C's working document on AI and accessibility explicitly identifies on-device Neural Processing Units as a means of reducing latency for live captioning, noting that local inference holds "profound" potential for web accessibility. These latency optimizations are considered not only within the W3C group but also in a research. A study on Edge-First Language Model Inference states that cloud-based inference introduces non-negligible round-trip times that hinder real-time applications, while edge deployment using Small Language Models addresses latency, cost, and data locality simultaneously. In this case, the optimization techniques can be  applied to the existing GIF accessibility extension where the user device and a browser serve as an edge in the system.
+Because the baseline GIF accessibility extension relies on a cloud captioning service, its page-to-accessible latency of approximately 47 seconds exceeds the 2-second responsiveness threshold widely cited for interactive web content by more than an order of magnitude. This latency challenge is not unique to this system. The W3C has been actively investigating ways to reduce latency in real-time accessibility tools. Its working document on AI and accessibility explicitly identifies on-device Neural Processing Units as a means of reducing latency for live captioning, noting that local inference holds ``profound'' potential for web accessibility. Similar optimisation strategies appear in the research literature: a recent study on edge-first language-model inference reports that cloud-based inference introduces non-negligible round-trip times that hinder real-time applications, while edge deployment using small language models addresses latency, cost, and data locality simultaneously. The same principle applies to the existing GIF accessibility extension, in which the user's device and browser already act as an edge node.
 
 \section{Compact Vision-Language Models (VLM)}
-Recent breakthough in vision language models requires reevaluation of current CNN-LSTM benchmark model for GIF captioning. Even though Web constraints require small size models, newly released work on small VLMs suggest some models improve caption quality without compromising latency. For example, SmolVLM-256M  has redefined the boundary of compact vision-language modelling: at just 256M parameters and under 1GB GPU memory, it outperforms models 300 times its size while remaining deployable in browser environments via WebGPU. Such compact VLMs demonstrate that image captioning is now achievable within edge size constraints, eliminating both cloud round-trip latency and the privacy risks of transmitting browsing data to external servers.
+Recent breakthroughs in vision-language models call for a re-evaluation of the current CNN-LSTM benchmark for GIF captioning. Although web constraints require small models, newly released work on compact VLMs suggests that some models improve caption quality without compromising latency. For example, SmolVLM-256M has redefined the boundary of compact vision-language modelling: at just 256M parameters and under 1GB of GPU memory, it has been shown to outperform models hundreds of times its size while remaining deployable in browser environments via WebGPU. Compact VLMs of this kind demonstrate that high-quality image captioning is now achievable within edge size constraints, eliminating both cloud round-trip latency and the privacy risks of transmitting browsing data to external servers.
 
 \section{Embedding Temporal Understanding in VLMs}
-Even though recently released VLMs are well optimized for image captioning, the nature of GIF requires more than just an image caption. By the definition, GIF combines multiple images into a single file to create a looping animation or a "flipbook" effect. That means that GIF contains temporal information within the images that shall be understood by the VLM. There are several researches made on the temporal knowledge embeddng within the VLM. One of such study is G-VLM (Image Grid VLM) where video is transformed into a single composite image by arranging multiple frames in a grid layout. The results surpasses existing methods in nine out of ten benchmarks across ten zero-shot video question answering benchmarks. Another study on "LLoVi-style" pipelines proposes a method where video captioners transformed videos into text descriptions with details for LLMs to summarize, and enhanced long-range video understanding. Both of these methods are candidates for this project's methodology that will be discussed in the next chapter.
+Even though recently released VLMs are well optimised for image captioning, the nature of a GIF demands more than a single-image caption. By definition, a GIF combines multiple images into a single file to create a looping animation or ``flipbook'' effect. A GIF therefore contains temporal information across frames that must be understood by the captioning model. Several studies address the embedding of temporal information into VLMs. One such approach is IG-VLM (Image Grid VLM), in which a video is transformed into a single composite image by arranging multiple frames in a grid layout; the resulting model surpasses existing methods on nine of ten zero-shot video question-answering benchmarks. Another line of work, the LLoVi-style pipeline, transforms videos into detailed textual descriptions via a per-frame captioner and then asks an LLM to summarise them, enhancing long-range video understanding. Both approaches are candidates for the methodology of this project, discussed in the next chapter.
 
 \chapter{Research Methods}
 
@@ -220,23 +231,23 @@ This chapter describes the research methods employed to evaluate GIF captioning 
 
 
 \section{GIF Captioning}
-GIF Captioning is done entirely by the Machine learning models including more complex VLM models. Hence, the accuracy of the captions depends on the model selection.
-\subsection{Machine Learninf Model Choice}
-The ML model selection for GIF captioning was done referring to the given browser extension constraints and research questions. Hence, the model must download within 40s on first install, fit in the GPU memory available on consumer devices, and run inference within the latency budget required for accessibility use. For these requirements, four practical criteria were applied:
+Caption generation is performed entirely by the deployed model --- a CNN-LSTM, an encoder--decoder transformer, or a compact vision-language model. The choice of model therefore determines both the quality of the resulting caption and the latency of the captioning pipeline, and is the central design decision of this work.
+\subsection{Machine Learning Model Choice}
+The ML model selection for GIF captioning was driven by the browser extension's deployment constraints and the research questions. The model must download within 40~s on a typical first install, fit in the GPU memory available on consumer devices, and run inference within the latency budget required for accessibility use. Four practical criteria were applied:
 \begin{itemize}
     \item \textbf{Total weights size.} A target ceiling of approximately 1~GB (quantized) was set, balancing inference speed, first-load download time and on-device memory footprint.
     \item \textbf{ONNX availability.} The model must have a maintained ONNX-format port compatible with ONNX Runtime Web and transformers.js.
     \item \textbf{Temporal handling.} The model must be compatible with a strategy for processing multiple GIF frames, either natively or via image-grid composition or per-frame caption aggregation.
     \item \textbf{Open licensing.} The model must be released under a permissive open-source license to allow fine-tuning on GIF-specific data, redistribution within a browser extension, and deployment without dependence on external APIs. This requirement rules out proprietary models such as GPT-4V and Gemini, even where their captioning quality may exceed open alternatives.
 \end{itemize}
-Based on the given criteria and literature study we have decided to use the following models architecture for the GIF Captioning: CNN-LSTM (Baseline), ViT-GPT2 and SmolVLM-256M.
+Based on these criteria and the literature study, we adopt three model architectures for GIF captioning: CNN-LSTM (Baseline), ViT-GPT2, and SmolVLM-256M.
 
 \subsubsection{CNN-LSTM (Baseline)}
 
 A CNN-LSTM model is a hybrid deep learning architecture that combines Convolutional Neural Networks (CNNs) for spatial feature extraction with Long Short-Term Memory (LSTM) networks for modeling temporal or sequential dependencies. In our project, CNN-LSTM model is a retrained version of the architecture used in the baseline GIF accessibility extension. It uses an EfficientNet-B0 visual encoder with a bidirectional BiLSTM and attention-based decoder, trained end-to-end on the TGIF dataset, where each GIF is split in 16 frames. This model is included as the lightweight baseline (16.8M parameters), representing the smallest size tier and the only architecture with native temporal modeling via the LSTM. This model allows us not only to compare the initial system's performance (improves research validity), but also serves as a contrast architecture to bigger VLM models.
 
 \subsubsection{ViT-GPT2}
-The ViT-GPT2 model combines a Vision Transformer (ViT) to understand images and a GPT-2 model to generate captions. It was first released in 2019, where the research work evaluated the ViT-GPT-2 image captioning model against benchmarks, including Flickr8k. This model excels with BLEU-4 at 39.76 and METEOR at 52.30, bridging visual-textual gaps effectively. Since the ViT encoder accepts only a single 224×224 px image, GIF temporality is handled externally by composing six sampled frames into a 3×2 grid before captioning, following the IG-VLM strategy. Even though research suggests that ViT-GPT2 is not extremely efficient in the temporal image understanding, it's size and abilty to caption the images is a good fit in this research for system's latency evaluation.
+The ViT-GPT2 model combines a Vision Transformer (ViT, Dosovitskiy et al., 2020) for image understanding with a GPT-2 decoder (Radford et al., 2019) for caption generation; the widely used \texttt{nlpconnect/vit-gpt2-image-captioning} checkpoint adopted in this work was released on HuggingFace in 2021. On standard captioning benchmarks such as Flickr8k, the checkpoint achieves competitive BLEU-4 scores, illustrating its ability to bridge visual--textual gaps despite being assembled from independently pretrained encoder and decoder components. Since the ViT encoder accepts only a single 224$\times$224~px image, GIF temporality is handled externally by composing six sampled frames into a 3$\times$2 grid before captioning, following the IG-VLM strategy. Although ViT-GPT2 is not particularly well suited to temporal image understanding, its modest size and strong single-image captioning quality make it a useful mid-size point for the latency evaluation in this work.
 
 \subsubsection{SmolVLM-256M}
 SmolVLM-256M is a recent compact vision-language model based on the Idefics3 architecture, pairing a SigLIP visual encoder with a SmolLM2 language decoder. It is selected as the highest-quality candidate for browser deployment, with native multi-image support that enables direct processing of multi-frame GIFs as a 4×4 grid of 16 frames. This 16-frame input allows for comparison of the caption quality directly to the baseline CNN-LSTM architecture. Although the original SmolVLM-256M model is ONNX-exportable, the fine-tuned Idefics3 architecture is currently unsupported by the standard tooling. This constrains how the fine tuned model can be deployed in the browser, but does not limit the analysis of latency (discussed further in the evaluation chapter).
@@ -257,7 +268,7 @@ Native multi-frame & Yes (BiLSTM) & No & Yes (Idefics3) \\
 Frame strategy & 16 frames sequential & 6-frame $3{\times}2$ grid & 16-frame $4{\times}4$ grid \\
 Fine-tuning & Full retraining & LoRA & LoRA \\
 ONNX export & Supported & Supported & Limited \\
-Backend & WASM & WebGPU & WebGPU fp16 \\
+Backend & WASM & WebGPU & WebGPU-fp32 \\
 \hline
 \end{tabular}
 \end{table}
@@ -269,7 +280,7 @@ Other models were considered for this project, but they did not fit the project 
 
 \subsection{Dataset}
 
-The Dataset used to retrain the CNN-LSTM and fine-tune the selected VLMs is the same as in Apoorva's initial research and system - Tumblr GIF (TGIF) Dataset. The Tumblr GIF (TGIF) dataset contains 100K animated GIFs and 120K sentences describing visual content of the animated GIFs. These animated GIFs were collected from Tumblr, randomly selected from posts published between May and June of 2015. 
+The dataset used to retrain the CNN-LSTM and fine-tune the selected VLMs is the same as in the original system of Bhatnagar and Chen --- the Tumblr GIF (TGIF) dataset. TGIF contains approximately 125K animated GIFs and a comparable number of natural-language sentences describing their visual content. These animated GIFs were collected from Tumblr, randomly selected from posts published between May and June of 2015.
 
 The dataset is in CSV format, providing URLs to animated GIFs with the assigned sentences, with captions separated by end-of-line characters. This is an example of one caption: 
 
@@ -292,14 +303,14 @@ In the original GIF accessibility extension, OCR was performed using Google Clou
 \section{Browser Extension}
 Browser extension architecture is fundamental for systems latency optimization and user experience. By the definition, a browser extension is a small software program built on web technologies (HTML, CSS, JavaScript) that customizes and adds functionality to the browser. It can be used in various browsers such as Chrome, Edge, Firefox. In this project, the browser extension serves as the runtime environment for the ML model, delivering GIF captions to the end user.
 
-Unlike the baseline system, which extracts a fixed number of GIF frames and sends them to a cloud API, the proposed pipeline performs frame sampling and inference entirely in the browser. To run the Vision Language models locally we chose Open Neural Network Exchange (ONNX) with Web Graphics Processing Unit (WebGPU) or WebAssembly (WASM) libraries. The ONNX Runtime Web is a JavaScript library that enables  deployment of machine learning models directly in web browsers, offering multiple backends leveraging hardware acceleration. For CPU inference, it compiles the native ONNX Runtime CPU engine into the WASM backend. For GPU inference, the runtime translates the ONNX graph into WebGPU compute shaders, which are then run on the GPU. The browser compiles these kernels, and after a "warm-up" on the first call, they run at interactive speeds. By doing that, ONNX Runtime Web can effectively run common machine learning models and it has been widely adopted by various web applications such as Transformer.js. In this way, ONNX combined with WebGPU or WASM eliminates the cloud round-trip that dominates the baseline system's 40-second latency and removes the need to transmit user browsing data to external servers. The technical implementation of this approach, including the extension's components and the ML runtime stack, is described in Chapter 4.
+Unlike the baseline system, which extracts a fixed number of GIF frames and sends them to a cloud API, the proposed pipeline performs frame sampling and inference entirely in the browser. To run the Vision Language models locally we chose Open Neural Network Exchange (ONNX) with Web Graphics Processing Unit (WebGPU) or WebAssembly (WASM) libraries. The ONNX Runtime Web is a JavaScript library that enables  deployment of machine learning models directly in web browsers, offering multiple backends leveraging hardware acceleration. For CPU inference, it compiles the native ONNX Runtime CPU engine into the WASM backend. For GPU inference, the runtime translates the ONNX graph into WebGPU compute shaders, which are then run on the GPU. The browser compiles these kernels, and after a "warm-up" on the first call, they run at interactive speeds. By doing that, ONNX Runtime Web can effectively run common machine learning models and has been widely adopted by web applications such as Transformers.js. In this way, ONNX combined with WebGPU or WASM eliminates the cloud round-trip that dominates the baseline system's 47-second latency and removes the need to transmit user browsing data to external servers. The technical implementation of this approach, including the extension's components and the ML runtime stack, is described in Chapter 4.
 
 \section{Research Metrics}
 \subsection{Independent Variable}
 
-The independent variable in this study is the captioning model architecture, taken as a whole design configuration defined as a complete design configuration that encompasses deployment backend.
+The independent variable in this study is the captioning \emph{configuration}: the model architecture taken together with its deployment backend and frame-handling strategy. These three factors are treated as a single bundle because they cannot, in practice, be varied independently --- each architecture imposes a specific set of supported backends and input formats, so isolating the architecture alone would yield deployment-infeasible variants.
 
-Ideally, the independent variable would be the model architecture alone, with all other properties held constant. In practice this is not achievable as each architecture comes with characteristic constraints on parameter count, training data, and supported deployment backends. These properties cannot be decoupled without producing models that no longer represent realistic deployment options.
+Ideally, the independent variable would be the model architecture in isolation, with all other properties held constant. In practice, this is not achievable: each architecture comes with characteristic constraints on parameter count, training data, and supported deployment backends, and these properties cannot be decoupled without producing models that no longer represent realistic deployment options.
 
 The configurations evaluated are summarised:
 
@@ -314,9 +325,9 @@ The configurations evaluated are summarised:
 \subsection{Dependent Variable}
 The dependent variables in this study allow us to answer the research questions. These dependent variables measure two dimensions: the GIF accessibility readers' accuracy and performance. Each dimension focuses only on the quantitative metrics.
 
-The dependent variables of the accuracy dimension consist of the GIF captions accuracy metrics: BLEU, ROUGE, CIDER and METEOR. These metrics are standard evaluation metrics for assessing the quality of text generation in machine learning models. This evaluation framework is widely adopted standards for evaluating generated text in image and video captioning. Its use here serves two purposes: providing a in depth understanding of caption quality (covering n-gram precision, recall, semantic similarity, and image-specific consensus), and enabling direct comparison with the original baseline system, which was evaluated using the same metrics.
+The dependent variables of the accuracy dimension are the standard caption-quality metrics: BLEU, ROUGE-L, CIDEr, and METEOR. These are widely adopted measures for the quality of generated text in image and video captioning. Their use here serves two purposes: providing an in-depth view of caption quality (covering n-gram precision, recall, semantic similarity, and image-specific consensus), and enabling direct comparison with the original baseline system, which was evaluated using the same metrics.
 
-Furthermore, the performance (speed) dimension uses a quantitative latency to assess the impact of the newly developed system. In this case, the quantitative dependent variable is the Page-to-accessible time metric, which measures the time in seconds from the refreshed page to the page being accessible. Although page-to-accessible time is not a standard Web Vitals metric, it is conceptually related to Time to Interactive (TTI) and Largest Contentful Paint (LCP): each measures when a user can begin meaningfully consuming page content. In this work the metric is adapted to reflect when content becomes accessible to assistive technologies rather than to a sighted user.
+The performance (speed) dimension uses a quantitative latency measure to assess the impact of the newly developed system. The dependent variable is the page-to-accessible time, which measures the elapsed time from page refresh until the page is fully accessible to assistive technologies. Although page-to-accessible time is not a standard Web Vitals metric, it is conceptually related to Time to Interactive (TTI) and Largest Contentful Paint (LCP): each measures when a user can begin meaningfully consuming page content. Here the metric is adapted to reflect when content becomes accessible to assistive technologies rather than to a sighted user.
 \begin{table}[h]
 \centering
 \caption{Dependent variables measured in this study.}
@@ -338,9 +349,9 @@ Speed & Page-to-accessible time & seconds & Time from page load to all GIFs capt
 \end{table}
 
 \chapter{System design and Architecture}
-In this section, we discuss the design and architecture of our 3 systems: "Local GIF Image Descriptor”, along with the architecture and the inner workings of different components present in it. The design is based on the results of our research and experiments. Each system consists of two main components: a machine learning model responsible for generating GIF captions, and a Chrome browser extension that hosts the model and delivers captions to the end user.
+In this section we discuss the design and architecture of the three systems --- collectively, the ``Local GIF Image Descriptor'' --- and the inner workings of their components. The design is based on the results of our research and experiments. Each system consists of two main components: a machine learning model responsible for generating GIF captions, and a Chrome browser extension that hosts the model and delivers captions to the end user.
 \section{ML Development Environment}
-As discussed in the Chaper 2, this project uses TGIF dataset for the Machine Learning models development. Since TGIF data set was published 10 years ago, not all the GIFs are currently usable. Some GIFs links are expired or GIFs are not accessible, such entries would introduce noise into training, as the model would receive no valid visual input for the associated caption. Hence it was necessary to clean and pre-process the TGIF data set based on the following criteria:
+As discussed in Chapter~2, this project uses the TGIF dataset for the machine-learning model development. Since TGIF was published nearly a decade ago, not all of the GIFs are currently usable. Some GIFs links are expired or GIFs are not accessible, such entries would introduce noise into training, as the model would receive no valid visual input for the associated caption. Hence it was necessary to clean and pre-process the TGIF data set based on the following criteria:
 \begin{itemize}
     \item \textbf{File size.} GIFs smaller than 5KB were discarded.  The GIF specification permits valid files as small as 26 bytes, meaning a server can return a technically valid minimal GIF as an error response. In practice, broken Tumblr URLs in the TGIF dataset return responses as small as 21 bytes.
     \item \textbf{Frame count.} GIFs with fewer than 2 frames were discarded. This removes static images misidentified as GIFs.
@@ -349,7 +360,7 @@ As discussed in the Chaper 2, this project uses TGIF dataset for the Machine Lea
 
 \begin{figure}[h]
     \centering
-    \includegraphics[width=\textwidth]{tgif_filtering_final (1).png}
+    \includegraphics[width=\textwidth]{tgif_filtering.png}
     \caption{TGIF dataset filtering. Left: a Tumblr placeholder returned for 
     removed content, measuring 4.6~KB with a single frame — failing two of 
     the three filtering criteria and discarded. Right: a representative valid 
@@ -364,15 +375,15 @@ The preprocessed dataset was used for model training and fine-tuning on an NVIDI
 
 \section{Extension Development Environment}
 
-The browser extension was developed locally on a laptop equipped with an NVIDIA GeForce RTX 3080 Ti GPU, an Intel Core i9 processor, and 32 GB of RAM, running Manjaro Linux with kernel 6.12. Development was carried out using Chromium version 146.0.7680.153. These configurations provides hardware-accelerated WebGPU support, which is essential for running local GPU inference within the browser extension.
+The browser extension was developed locally on a laptop equipped with an NVIDIA GeForce RTX 3080 Ti GPU, an Intel Core i9 processor, and 32~GB of RAM, running Manjaro Linux with kernel 6.12. Development was carried out using Chromium version 146.0.7680.153. This configuration provides hardware-accelerated WebGPU support, which is essential for running local GPU inference within the browser extension.
 
 \section{3 Different Configurations}
  In total, three browser extension configurations were developed, each tailored to a specific model architecture: CNN-LSTM, ViT-GPT2, and SmolVLM-256M. These systems are described in the following subsections, each covering the model architecture, fine-tuning procedure, and browser extension implementation.
 \subsection{CNN-LSTM System}
-The very first system built in this project is a re-implementation of the original CNN-LSTM model. The CNN-LSTM system enables not only an assessment of local inference speed relative to the original cloud-based deployment, but also a direct comparison of GIF caption quality between a traditional recurrent architecture and the two modern vision-language models evaluated in this thesis.
+The first system built in this project is a re-implementation of the original CNN-LSTM model. The CNN-LSTM system enables not only an assessment of local inference speed relative to the original cloud-based deployment, but also a direct comparison of GIF caption quality between a traditional recurrent architecture and the two modern vision-language models evaluated in this thesis.
 \subsubsection{Model Modification}
-CNN-LSTM is a two-stage architecture where CNN encodes visual content and LSTM generates captions. In simple words, CNN serves as the "eyes" and LSTM works as the "voice" for GIF captioning. As in the original baseline work, model receives 16 extracted frames from the GIF. Per each frame the EfficientNet-B0 (CNN encoder) extracts spatial features as 1,280-dim vector. These features are processed further by BiLSTM encoder + Attention + LSTM decoder sub-architecture. In the first step of this sub-architecture, the BiLSTM encoder processes 16 frame feature vectors by reading sequences forward and backward producing hidden state per frame with size 1,024. Then the Attention mechanism learns which frames are the most relevant for generating current word and produces weight context vector. This allows LSTM decoder to focus on only relevant frames and lastly generate a caption by providing one word at the time using GloVe 300D pre-trained embeddings. This architecture keeps the model unadjusted from the baseline for the further GIF caption comparison and model development.\\
-The reimplementation of the CNN-LSTM baseline follows the architecture and training procedure of Bhatnagar et al. (2021), with input data structured identically to ensure a controlled and directly comparable evaluation. Firstly, we used the original TGIF data set where 16 evenly spaced frames were extracted from each GIF via PIL. In addition, each frame was resized to 224×224, passed through frozen EfficientNet-B0 to obtain features as discussed above. The feature tensor per GIF produced by EfficientNet-B0 encoder was stored to Google Drive with the shape (16, 1280). The final training dataset consist of 75,547 GIFs for training and 3,976 GIFs for validation, which is the same official 80K TGIF training split as Bhatnagar. We used this TGIF data set to fully retrain the CNN-LSTM model from random initialisation. During the training, the Glove embeddings were frozen. Meanwhile the core of the model was trained using Adam optimizer $(lr=1e-3, weight_decay=1e-5)$ with a batch size of $32$. As in the baseline model there were 10 epochs total with the gradient clipping where $max norm=5.0 $ to prevent exploding gradients in LSTM. Overall, the architecture is the same as the baseline model we just slightly increased the tokens from 16 to 20 and instead of SDG optimizer used Adam to obtain faster convergence, adaptive learning rates, increase stability with smaller batch sizes. Due to the overfitting the final model was saved after the epoch 6 and deployed to the Hugging Face platform for the further use.
+CNN-LSTM is a two-stage architecture in which a CNN encodes visual content and an LSTM generates captions. Intuitively, the CNN serves as the model's ``eyes'' and the LSTM as its ``voice'' during caption generation. As in the original baseline work, the model receives 16 extracted frames from each GIF. For each frame the EfficientNet-B0 CNN encoder extracts a 1{,}280-dimensional spatial feature vector. These features are then processed by a BiLSTM-encoder $+$ attention $+$ LSTM-decoder sub-architecture. The BiLSTM encoder reads the 16-frame feature sequence both forward and backward, producing a 1{,}024-dimensional hidden state per frame. The attention mechanism learns which frames are most relevant for generating the current word and produces a weighted context vector. The LSTM decoder then attends to the relevant frames and emits a caption one word at a time using frozen GloVe 300-D pretrained embeddings. The architecture is kept identical to the baseline so that the resulting captions can be compared directly.\\
+The reimplementation of the CNN-LSTM baseline follows the architecture and training procedure of Bhatnagar et al.\ (2021), with input data structured identically to ensure a controlled and directly comparable evaluation. We used the original TGIF dataset, extracting 16 evenly spaced frames from each GIF using the Python Imaging Library (PIL). Each frame was resized to 224$\times$224 and passed through a frozen EfficientNet-B0 to obtain the feature tensor described above; the resulting per-GIF tensor of shape $(16, 1{,}280)$ was cached to Google Drive. The final training set comprises 75{,}547 GIFs for training and 3{,}976 GIFs for validation --- the same official 80K TGIF training split used by Bhatnagar and Chen. The CNN-LSTM model was retrained from random initialisation on this dataset. The GloVe embeddings were frozen during training. The core of the model was trained with the Adam optimiser (\texttt{lr}$=10^{-3}$, \texttt{weight\_decay}$=10^{-5}$) and a batch size of $32$. As in the baseline model we trained for 10 epochs with gradient clipping at \texttt{max\_norm}$=5.0$ to prevent exploding gradients in the LSTM. The architecture is identical to the baseline; the only adjustments are an increase of the maximum caption length from 16 to 20 tokens and the use of Adam in place of SGD, which provides faster convergence, adaptive learning rates, and better stability at smaller batch sizes. Owing to overfitting in later epochs the final checkpoint was taken after epoch~6 and deployed to the HuggingFace platform for use in the extension.
 \begin{figure}[h]
     \centering
     \includegraphics[width=0.85\textwidth]{cnnlstm_loss_curves.pdf}
@@ -384,19 +395,19 @@ The reimplementation of the CNN-LSTM baseline follows the architecture and train
 \end{figure}
 
 \subsubsection{CNN-LSTM Chrome Extension}
-Unlike the CNN-LSTM baseline browser extension, the remodeled extension runs the CNN-LSTM only locally. It automatically generates and injects alternative text for animated GIF images encountered on any webpage without requiring any remote inference or data transmission. On the extension's startup the service worker activates and immediatly creates an offscreen document. This offscreen document begins downloading the CNN-LSTM model: EfficientNet-B0 encoder, BiLSTM encoder, LSTM decoder from the HuggingFace platform. (Patricijia/cnn-lstm) which requires internet. Once the model is downloaded, it is cached by Trasnformers.js in browser cache such that subsequent loads can use the cache and hence no re-download would be required. The OCR engine is also loaded at this point concurrently and runs in parallel with EfficientNet feature extraction. After these initial steps the GIF captioning does not need any required remote connection dedicated specifically for the extension.
+Unlike the CNN-LSTM baseline browser extension, the remodelled extension runs the CNN-LSTM entirely locally. It automatically generates and injects alternative text for animated GIF images encountered on any webpage, without remote inference or data transmission. When the extension starts up, the service worker activates and immediately creates an offscreen document. This offscreen document begins downloading the CNN-LSTM model --- EfficientNet-B0 encoder, BiLSTM encoder, and LSTM decoder --- from the HuggingFace platform (\texttt{Patricijia/cnn-lstm}); this initial fetch requires an internet connection. Once downloaded, the model is cached by Transformers.js in the browser cache so that subsequent loads do not re-download it. The OCR engine is loaded at this point concurrently and runs in parallel with EfficientNet feature extraction. After these initial steps, GIF captioning requires no further network connection.
 
-When user visits a webpage, the extension injects a content scrip into every page at the $document_idle$ state. The extension then further scans The Document Object Model (DOM) for \texttt{<img>} elements with \texttt{.gif} extension. Mutation Observer further watches for GIFs loaded after the innitial page render (covers SPAs, infinite scroll, dynamically loaded content). Each detected GIF URL is sent to the inference pipeline which is returns a caption generated by CNN-LSTM.
+When the user visits a webpage, the extension injects a content script into every page at the \texttt{document\_idle} state. The script then scans the Document Object Model (DOM) for \texttt{<img>} elements whose source has a \texttt{.gif} extension. A \texttt{MutationObserver} watches for GIFs loaded after the initial page render (covering SPAs, infinite scroll, and dynamically loaded content). Each detected GIF URL is sent to the inference pipeline, which returns a caption generated by the CNN-LSTM.
 
-The inference pipeline starts at the 3 different ONNX sessions. There is a separate session running each part of the model: extracting frame features (EfficientNet-B0 encoder), encoding 16-frame sequence (BiLSTM encoder) and generating caption tokens (LSTM decoder). The ONNX uses WASM (CPU) to run different part of the models, creating three different WASM sessions that are stateless and independent. In this way multiple GIFs (converted into 16 evenly spaced frames) can dispatched simultaneously and processed in parallel. When the GIF is processed this inference pipeline returns GIF caption that is injected directly into the live DOM by setting the \texttt{alt} and \texttt{aria-label} attributes on the existing \texttt{<img>} element simultaneously.
+The inference pipeline is built on three separate ONNX sessions, one per model component: frame-feature extraction (EfficientNet-B0 encoder), 16-frame sequence encoding (BiLSTM encoder), and caption-token generation (LSTM decoder). ONNX Runtime Web uses the WASM (CPU) backend to run each part of the model, creating three independent WASM sessions that are stateless and independent. In this way, multiple GIFs (each converted into 16 evenly spaced frames) can be dispatched simultaneously and processed in parallel. Once a GIF is processed, the pipeline returns the caption, which is injected directly into the live DOM by simultaneously setting the \texttt{alt} and \texttt{aria-label} attributes on the corresponding \texttt{<img>} element.
 
 \subsection{ViT-GPT2 System}
 \subsubsection{Fine-Tuning and Model Modification}
-As discussed in the Research Method chapter, ViT-GPT2 architecture is based on the 2 components: encoder and decoder. In simple words, encoder is the "eyes" of the model and decoder is the "voice" that describes images. In the encoder, Vision Transformer (ViT), images are divided into fixed-size 2D patches (e.g., \(16 \times 16\) pixels), flattening them, and projecting them into 1D embeddings to serve as input sequences. These sequences are passed onto the decoder GPT-2, which generates autoregressive text conditioned on visual features. In practice this architecture is well suited for the images, but not videos since standard ViT encoders treat videos as a collection of independent images rather than a continuous stream.
+As discussed in the Research Methods chapter, the ViT-GPT2 architecture is composed of two components: an encoder and a decoder. Intuitively, the encoder serves as the model's ``eyes'' and the decoder as the ``voice'' that describes images. In the Vision Transformer (ViT) encoder, images are divided into fixed-size 2D patches (e.g.\ $16 \times 16$ pixels), flattened, and projected into 1D embeddings that serve as input sequences. These sequences are passed to the GPT-2 decoder, which generates autoregressive text conditioned on the visual features. In practice this architecture is well suited to images but not videos, since standard ViT encoders treat a video as a collection of independent images rather than a continuous stream.
 
-Since ViT-GPT2 was designed for static single-image captioning rather than temporal sequence understanding, adapting it for GIF captioning requires more than fine-tuning. Before fine-tuning step, we performed spatial grid construction to encode temporal information within a single image. This spatial grid construction, was done using initial 16 grid images dataset obtained during exploratory data analysis. These initial grids were used to extract 6 evenly spaced frames at the indices {0,3,6,9,12,15}. The 6 frames were put into a newly formed grid with the padding of 4px. The final image consists of 3 columns x 2 rows layout with a cell size of 128 x 128 px, totaling final resolution of 512×512 px. The data set of new grids was structured with 75547 training and 3976 validation grids using the official 80,000-sample training split and used further in the model's fine-tuning.
+Because ViT-GPT2 was designed for static single-image captioning rather than temporal sequence understanding, adapting it for GIF captioning requires more than fine-tuning. Before fine-tuning, we performed spatial grid construction to encode temporal information within a single image. The grids were built using the initial 16-frame image dataset obtained during exploratory data analysis, from which we extracted 6 evenly spaced frames at indices $\{0,3,6,9,12,15\}$. These six frames were arranged in a single grid with 4~px padding. The resulting image uses a 3-column by 2-row layout with 128$\times$128~px cells, giving a final resolution of 512$\times$512~px. The grid dataset comprises 75{,}547 training and 3{,}976 validation grids drawn from the official 80K TGIF training split, and was used for the subsequent fine-tuning.
 
-ViT-GPT2 has been shown to degrade in performance on domain-specific data without adaptation, making fine-tuning on the TGIF dataset a necessary step(). The fine-tuning was performed using Low-Rank Adaptation (LoRA), applied to the GPT-2 decoder's attention projection layers with rank $r=16$, scaling factor $\alpha=32$, and dropout $p=0.05$. In addition, to minimize GPT2 hallucinations the maximum tokens were set to 20 as TGIF captions are relatively short. In contrast, the ViT encoder was kept frozen throughout training, as its patch-based visual features are general enough to transfer without domain-specific adaptation and it downsizes 512 x 512 px frames to 224x224 px internally. In this case, using only LoRA substantially reduced the number of trainable parameters compared to full fine-tuning and lowered both compute cost and overfitting risk on a GIF dataset. Lastly, after 3 epochs of training the fine-tuned ViT-GPT2 model was deployed to hugging face for the further use in the extension.
+ViT-GPT2 has been shown to degrade in performance on domain-specific data without adaptation, making fine-tuning on the TGIF dataset a necessary step. Fine-tuning was performed using Low-Rank Adaptation (LoRA), applied to the GPT-2 decoder's attention projection layers with rank $r=16$, scaling factor $\alpha=32$, and dropout $p=0.05$. To minimise GPT-2 hallucinations, the maximum caption length was set to 20 tokens, as TGIF captions are typically short. The ViT encoder was kept frozen throughout training, since its patch-based visual features are general enough to transfer without domain-specific adaptation, and the encoder internally downsamples 512$\times$512~px frames to 224$\times$224~px. Using LoRA in this way substantially reduces the number of trainable parameters compared with full fine-tuning, lowering both compute cost and overfitting risk on a domain-specific dataset. After 3 epochs of training the fine-tuned ViT-GPT2 model was deployed to HuggingFace for use in the extension.
 
 \begin{figure}[h]
     \centering
@@ -406,20 +417,20 @@ ViT-GPT2 has been shown to degrade in performance on domain-specific data withou
 \end{figure}
 
 \subsubsection{ViT-GPT2 Chrome Extension}
-The ViT-GPT2 Chrome extension implements a fully local GIF captioning pipeline, automatically generating and injecting alternative text for animated GIF images. Similarly to the CNN-LSTM, the model is downloaded once on first load and subsequently cached by Transformers.js in the browser cache, eliminating the need for re-downloading on subsequent uses. On startup the service worker activates and immediately creates an offscreen document. This offscreen document begins downloading the fine-tuned ViT-GPT2 fine-tuned model (Patricijia/vitgpt2-gif-descriptor from HuggingFace) which requires internet. In addition, OCR engine is also loaded at this point concurrently. After these initial steps, the GIF captioning does not need any  dedicated remote connection. When user visits a webpage a content scrip is injected into every page at the $document_idle$ state. The extension then further scans The Document Object Model (DOM) for \texttt{<img>} elements with \texttt{.gif} extension. Mutation Observer further watches for GIFs loaded after the innitial page render (covers SPAs, infinite scroll, dynamically loaded content). Each detected GIF URL is sent to the inference pipeline which is returns a caption generated by ViT-GPT2 model. 
+The ViT-GPT2 Chrome extension implements a fully local GIF captioning pipeline that automatically generates and injects alternative text for animated GIF images. As with the CNN-LSTM extension, the model is downloaded once on first load and subsequently cached by Transformers.js in the browser cache, eliminating the need to re-download it. On startup the service worker activates and immediately creates an offscreen document, which begins downloading the fine-tuned ViT-GPT2 model (\texttt{Patricijia/vitgpt2-gif-descriptor} on HuggingFace); this initial fetch requires an internet connection. The OCR engine is loaded at this point concurrently. After these initial steps, GIF captioning requires no further network connection. When the user visits a webpage, a content script is injected into every page at the \texttt{document\_idle} state. The script scans the Document Object Model (DOM) for \texttt{<img>} elements with a \texttt{.gif} source extension, and a \texttt{MutationObserver} watches for GIFs loaded after the initial page render (covering SPAs, infinite scroll, and dynamically loaded content). Each detected GIF URL is sent to the inference pipeline, which returns a caption generated by the ViT-GPT2 model.
 
-The inference pipeline starts at the ONNX Session that serves as the foundation for the entire process. The ViT-GPT2 model is exported as a single ONNX session and loaded via Transformers.js as image-to-text pipeline. The inference pipeline receives GIFs converted to 512×512 grid image of 6 frames at {0,3,6,9,12,15}, constructed identically to fine-tuning. For each GIF, ONNX session uses WebGPU backend to run the ViT-GPT2 model. Unlike the CNN-LSTM extension, the ViT-GPT2 ONNX session does not run on the CPU, instead it uses WebGPU, which is necessary given the autoregressive nature of GPT-2 decoding where each token requires a full transformer forward pass. Even then, each GIF can be processed simultaneously on GPU, because the single ONNX session remains stateless and multiple run() calls can be dispatched concurrently. This inference pipeline returns GIF captions that are injected directly into the live DOM by setting the \texttt{alt} and \texttt{aria-label} attributes on the existing \texttt{<img>} element simultaneously.
+The inference pipeline is built on a single ONNX session, which serves as the foundation for the entire process. The ViT-GPT2 model is exported as one ONNX session and loaded via Transformers.js as an image-to-text pipeline. The pipeline receives a GIF converted to a 512$\times$512 grid image of six frames at indices $\{0,3,6,9,12,15\}$, constructed identically to fine-tuning. The ONNX session uses the WebGPU backend to run the model. Unlike the CNN-LSTM extension, the ViT-GPT2 session does not run on CPU; it uses WebGPU, which is necessary given the autoregressive nature of GPT-2 decoding, where each token requires a full transformer forward pass. Even so, multiple GIFs can be processed concurrently on the GPU, because the single ONNX session is stateless and multiple \texttt{run()} calls can be dispatched in parallel. The returned captions are injected directly into the live DOM by simultaneously setting the \texttt{alt} and \texttt{aria-label} attributes on the corresponding \texttt{<img>} element.
 
 \subsection{SmolVLM-256M}
 \subsubsection{Model development}
 
-SmolVLM-256M is a modern vision-language model (VLM), fundamentally different from both CNN-LSTM and ViT-GPT2. The model consists of SigLIP vision encoder and Idefics3/Llama-based language decoder. In this case, SigLIP encoder is the "eyes", which produces visual embeddings meanwhile the language decoder is the "voice", which generates caption conditioned on visual and text tokens. When the image is passed to SigLIP vision encoder, it processes it as patches and produces patch-level visual embeddings. These embeddings are further passed to Llama-based autoregressive decoder, which generates the caption token by token, attending to both the visual patch embeddings and the preceding text tokens at each generation step. That means, the model is able to generate caption conditioned on both visual tokens and text prompt. Unlike CNN-LSTM and ViT-GPT2 which take image only as input, SmolVLM takes image and text prompt. In this case we set the prompt as follows:
+SmolVLM-256M is a modern vision-language model (VLM) that differs fundamentally from both CNN-LSTM and ViT-GPT2. It pairs a SigLIP vision encoder with a SmolLM2 (Llama-style) language decoder. Intuitively, the SigLIP encoder serves as the model's ``eyes'', producing visual embeddings, while the language decoder is the ``voice'' that generates a caption conditioned on both visual and text tokens. When an image is passed to the SigLIP encoder, it is processed as patches and produces patch-level visual embeddings. These embeddings are passed to the autoregressive language decoder, which generates the caption token by token, attending at each generation step to both the visual patch embeddings and the preceding text tokens. This means the model can condition caption generation on both a visual input and a text prompt. Unlike CNN-LSTM and ViT-GPT2, which take only an image as input, SmolVLM takes an image and a text prompt. In this work the prompt is fixed to:
 
 \texttt{"These frames are from an animated GIF, ordered left to right over time.
 Describe what is happening in a short, simple sentence."}
 
-This prompt instructs model about temporal ordering of frames and serves as an architectural advantage, where model receives task context, not just visual input.
-For the visual input we used similar temporal layout as in the ViT-GPT2 model with a slightly more complex grid configuration. Since SmolVLM's multi-patch processing can meaningfully use higher resolution images, we pass 4×4 layout grid consisting of 16 frames instead of just 6. Final resolution of each grid image is 908×908 px which allows model retain spatial detail. The use of 16 frames also aligns with the CNN-LSTM baseline, which processes 16 frames sequentially, enabling higher detail and a more consistent temporal representation. The final fine-tuning data set for SmoLVLM model remain the same of the official 80K TGIF split (same as CNN-LSTM and ViT-GPT2).
+This prompt informs the model about the temporal ordering of the frames and provides an architectural advantage in that the model receives task context, not just visual input.
+For the visual input we used a similar temporal layout as in the ViT-GPT2 model, with a slightly larger grid. Because SmolVLM's multi-patch processing can meaningfully exploit higher-resolution inputs, we use a 4$\times$4 grid of 16 frames rather than 6. Each grid image has a final resolution of 908$\times$908~px, which allows the model to retain spatial detail. The use of 16 frames also aligns with the CNN-LSTM baseline, which processes 16 frames sequentially; this enables a more consistent temporal representation. The final fine-tuning dataset for SmolVLM is the same official 80K TGIF training split used for CNN-LSTM and ViT-GPT2.
 Similarly to the ViT-GPT2 model, SmolVLM-256M requires fine-tuning to align its 
 language generation with the TGIF caption distribution, matching the short, lowercase, descriptive style characteristic of the dataset. LoRA was applied to the model's attention  projection layers: \texttt{q\_proj}, \texttt{k\_proj}, \texttt{v\_proj}, and \texttt{o\_proj}, with rank $r = 8$, scaling factor $\alpha = 16$, and dropout $p = 0.05$.  The rank is lower than that used for ViT-GPT2 ($r = 16$), as SmolVLM is a natively  multimodal model requiring less domain adaptation. As with ViT-GPT2, only the LoRA adapter weights are updated during training, with the base model weights remaining frozen  throughout 3 epochs. Since SmolVLM terminates generation natively via its end-of-sequence token; a ceiling of 2048 tokens was set as a precaution only. The fine-tuned model was not published to HuggingFace due to the absence of ONNX export support for the Idefics3 architecture, and was therefore used exclusively for offline caption quality evaluation rather than browser deployment.
 
@@ -435,7 +446,7 @@ language generation with the TGIF caption distribution, matching the short, lowe
 
 \newpage
 \section{OCR: Optical Character Recognition}
-Optical Characted Recognition is one of the key parts for describing GIF. As described previously OCR in this project is done using Tesseract.js library and frame extaction. Firstly, the system extracts 2 frames: first frame and middle frame in the content scrip. Then the content script converts them into PNG data URLs (compositeFrames) lossless format for better OCR accuracy. In additon, frames are downscaled to max 500px width and colour isolation is applied before the recognition:
+Optical Character Recognition is one of the key components for describing a GIF. As described previously, OCR in this project is performed using the Tesseract.js library together with frame extraction. The system first extracts two frames in the content script --- the first frame and the middle frame --- and converts them into PNG data URLs (\texttt{compositeFrames}), a lossless format chosen for better OCR accuracy. Frames are downscaled to a maximum width of 500~px, and colour isolation is applied before recognition:
 \begin{itemize}
     \item White channel $(R,G,B > 200)$ → black-on-white
     \item Black channel $(R,G,B < 55)$ → black-on-white
@@ -444,12 +455,12 @@ Optical Characted Recognition is one of the key parts for describing GIF. As des
 Tesseract processes each colour-isolated frame by analysing pixel patterns to identify character shapes, producing a raw text string. Following recognition, noise filtering is applied to remove OCR artefacts: words shorter than two characters are discarded, words of three or more characters containing no vowels are removed as likely recognition errors, and results where more than 40\% of words are short are discarded entirely as noise-dominated output.
 
 \section{Testing}
-All three systems were tested using the same Benchmark Protocol to ensure validity.
+All three systems were tested using the same benchmark protocol to ensure validity.
 \subsection{GIF Caption Accuracy}
-As discussed in §3.3.1, caption quality was evaluated using four standard metrics: BLEU, ROUGE-L, CIDEr, and METEOR. These metrics were computed using generated captions against the official TGIF test split using \texttt{pycocotools}, the standard evaluation library used in image captioning research. Each generated caption compared against all available human reference captions (TGIF provides up to 3 references per GIF for test split). All three models evaluated on the same official TGIF test split, which was used by Bhatnagar et al. (2021) that enables direct comparison between the baseline model and newly developed models.
+As discussed in §3.3.1, caption quality was evaluated using four standard metrics: BLEU, ROUGE-L, CIDEr, and METEOR. These metrics were computed for the generated captions against the official TGIF test split using \texttt{pycocoevalcap}, the standard evaluation library used in image-captioning research. Each generated caption was compared against all available human reference captions (TGIF provides up to three references per GIF in the test split). All three models were evaluated on the same official TGIF test split used by Bhatnagar et al.\ (2021), enabling direct comparison between the baseline model and the newly developed models.
 
 \subsection{Systems Latency}
-Latency Evaluation was done using the innitial Giphy-based React web app with 10 GIFs per page. This same test page was used to measure Page-to-accessible time for all three extensions that ensures controlled comparison. In total there are 51 runs per extension (1 warmup + 50 measured). The first (warmup) run is discarded as it includes cold model load which skews results due to way higher measurement dependent on the internet speed and total bytes downloaded. We only measure subsequent runs which use cached model to record the metrics Model load time (one-time, recorded from warmup), Frame extraction time per GIF, Inference time per GIF, OCR time per GIF, Wall-clock time per GIF (full round-trip including message passing), Page-to-accessible time (first GIF + all 10 GIFs). Each run draws a fresh random sample of 10 GIFs from Giphy, hence comparison is done at population level (n = 510 per configuration), not paired per stimulus. Results exported automatically as JSON and CSV per run.
+Latency evaluation was performed using the original Giphy-based React web application with 10 GIFs per page. The same test page was used to measure page-to-accessible time for all three extensions, ensuring a controlled comparison. There are 51 runs per extension (1 warm-up $+$ 50 measured). The first (warm-up) run is discarded because it includes the cold model load, which skews results due to its strong dependence on internet speed and the total bytes downloaded. Only the subsequent runs, which use the cached model, are used to record the following metrics: model load time (one-time, recorded from the warm-up run), frame-extraction time per GIF, inference time per GIF, OCR time per GIF, wall-clock time per GIF (full round-trip including message passing), and page-to-accessible time (first GIF, and all 10 GIFs). Each run draws a fresh random sample of 10 GIFs from Giphy, so comparison is done at the population level ($n = 500$ per configuration, i.e.\ 50 measured runs $\times$ 10 GIFs) rather than paired per stimulus. Results are exported automatically as JSON and CSV per run.
 
 
 % =============================================================================
@@ -594,7 +605,7 @@ RQ2 (size $\to$ accuracy) & BLEU, ROUGE-L, METEOR, CIDEr & Caption length distri
   \item \textbf{Run~1 excluded.} As specified in \S4.5.2, run~1 of every family captures the cold model download from the network and is discarded.
   \item \textbf{Stimulus disjointness.} Latency benchmarks draw a fresh random sample of 10 GIFs per run from Giphy; caption-quality evaluation uses the official TGIF test split. The two evaluations therefore measure different stimulus distributions and should not be merged into per-stimulus comparisons.
   \item \textbf{SmolVLM browser deployment.} \S3.2.1 and \S4.3.3 note that the fine-tuned Idefics3 architecture is not currently exportable to ONNX. The SmolVLM latency figures reported here use the base SmolVLM-256M ONNX weights served via WebGPU-fp32 with the same 4$\times$4 grid input. Because LoRA adapters do not change forward-pass cost, this is a faithful estimate of the deployment latency the fine-tuned model would incur once tooling support lands.
-  \item \textbf{Testing on GifTestBenchWebApp.}\footnote{\url{https://github.com/Patricijia/GIFreader/tree/main/GifTestBenchWebApp}}, The entire testin was done on a React single-page application originally developed by Bhatnagar \& Chen (2021) for evaluating the cloud-API CNN-LSTM extension. The page renders a fixed grid of 10 animated GIFs fetched live from the Giphy API, with a fresh random sample drawn on every page refresh.  Re-using Apoorva's original harness rather than building a new one ensures that the page-to-accessible times reported here are directly comparable to the published 47\,s cloud-API baseline; any latency difference between configurations is attributable to the extension under test, not to a change in the test page.
+  \item \textbf{Testing on GifTestBenchWebApp.}\footnote{\url{https://github.com/Patricijia/GIFreader/tree/main/GifTestBenchWebApp}} The entire testing process was conducted on a React single-page application originally developed by Bhatnagar \& Chen (2021) for evaluating the cloud-API CNN-LSTM extension. The page renders a fixed grid of 10 animated GIFs fetched live from the Giphy API, with a fresh random sample drawn on every page refresh. Re-using the original harness rather than building a new one ensures that the page-to-accessible times reported here are directly comparable to the published 47\,s cloud-API baseline; any latency difference between configurations is attributable to the extension under test, not to a change in the test page.
 \end{itemize}
 
 \subsection{Baseline and improvement targets}
@@ -779,7 +790,7 @@ SmolVLM TGIF-FT  & 81\% & $-$1\%   & captioning inference (OCR fully concealed) 
 \end{tabularx}
 \end{table}
 
-\paragraph{The three-way contrast.} CNN-LSTM is preprocessing-dominated (the model is tiny, so anything else dominates). Both transformer-based models are inference-dominated, but at very different scales: ViT-GPT2 TGIF-FT inferences in $\sim$6\,s, SmolVLM in $\sim$15\,s. The decisive deployment difference, however, is \textbf{batch handling}: ViT-GPT2 TGIF-FT delivers all 10 captions within $\sim$150\,ms of each other (effectively atomic), while SmolVLM serialises them across more than three minutes.
+\paragraph{The three-way contrast.} CNN-LSTM is preprocessing-dominated (the model is tiny, so anything else dominates). Both transformer-based models are inference-dominated, but at very different scales: ViT-GPT2 TGIF-FT runs inference in $\sim$6\,s, SmolVLM in $\sim$15\,s. The decisive deployment difference, however, is \textbf{batch handling}: ViT-GPT2 TGIF-FT delivers all 10 captions within $\sim$110\,ms of each other (effectively atomic), while SmolVLM serialises them across more than three minutes.
 
 \paragraph{OCR overhead scales inversely with model cost.} The OCR pass itself is roughly constant in pure work, but its observed per-GIF cost falls as captioning inference rises and absorbs more of the overlap: $+$157\% on CNN-LSTM (where the captioner is essentially free), $+$17\% on ViT-GPT2 TGIF-FT, and $-$1\% (within noise) on SmolVLM. The same OCR feature that breaks CNN-LSTM's responsiveness is genuinely free on SmolVLM --- a counter-intuitive but useful observation for deployment planning.
 
@@ -842,7 +853,7 @@ SmolVLM TGIF-FT, +OCR      & \textbf{0.597} & \textbf{0.569} & 18{,}220  & 182{,
 \begin{itemize}
   \item \textbf{Best quality:} SmolVLM (BLEU-1 0.597, CIDEr 0.569), but $\sim$3-minute page time --- not viable for a responsive 10-GIF gallery, regardless of whether OCR is on or off.
   \item \textbf{Best per-GIF latency on WebGPU:} ViT-GPT2 TGIF-FT (7.1\,s), with atomic batch delivery ($\sim$7.2\,s page time) and OCR effectively free, but the lowest quality of the three.
-  \item \textbf{Best all-round on CPU/WASM:} CNN-LSTM Retrained --- strong quality (BLEU-1 0.495, second only to SmolVLM), fastest no-OCR latency (4.9\,s), but OCR cost is prohibitive ($+$157\%). First-result latency without OCR ($\sim$1\,s) is the snappiest of all.
+  \item \textbf{Best all-round on CPU/WASM:} CNN-LSTM Retrained --- strong quality (BLEU-1 0.495, second only to SmolVLM), snappiest first-result latency ($\sim$1\,s without OCR) and lowest per-GIF total (4.9\,s), although ViT-GPT2 still edges it at the page level when all 10 GIFs are considered jointly. OCR cost is prohibitive on this configuration ($+$157\%).
 \end{itemize}
 
 Each model serves a different deployment scenario: CNN-LSTM for low-end and CPU-only devices, ViT-GPT2 TGIF-FT for fast WebGPU, SmolVLM for offline / batch / quality-critical use.
@@ -853,19 +864,19 @@ Each model serves a different deployment scenario: CNN-LSTM for low-end and CPU-
 
 
 
-\chapter{Discussion \& Conclusions \& Future works}
+\chapter{Discussion, Conclusions and Future Work}
 \section{Discussion}
-This section revisits the two research questions stated in §1.4 and interprets results providing the answers and insights.
+This section revisits the two research questions stated in §1.4 and interprets the results to provide answers and insights.
 
-\subsection{RQ1: model’s size vs. website’s load latency.}
-Model size alone is a poor predictor of latency when the model size is already small, as there is no direct correlation between the GIF website’s load latency. Results indicate that the backend choice and batch-handling for small models dominate the website's load latency expressed in the page-to-accessible metric. For example, ViT-GPT2 (278M params) achieves 7.16s page-to-accessible, beating CNN-LSTM (16.8M params) at 8.73s with a 16× parameter increase that reduced latency. In this case, latency is governed by three coupled factors such as parameter count, backend (WASM vs WebGPU vs WebGPU-fp16), and frame strategy (sequential vs grid). Hence, RQ1's "model size" framing is too simple for the real time systems and therefore the real independent variable is the full deployment configuration.
+\subsection{RQ1: model size vs.\ page latency}
+Within the parameter range examined here (16.8\,M to 278\,M), model size on its own is a poor predictor of page-to-accessible latency. The ViT-GPT2 configuration (278\,M parameters) achieved 7.16\,s, \emph{faster} than the much smaller CNN-LSTM (16.8\,M, 8.73\,s) --- a sixteen-fold increase in parameters that reduced page latency rather than increasing it. The dominant factors are the deployment backend (WASM versus WebGPU) and the frame strategy (a single-pass grid versus 16 sequential per-frame inferences), both of which are tightly coupled to the choice of architecture and cannot be varied freely. The implication for RQ1 is that ``model size'' is the wrong unit of analysis for on-device captioning latency in this regime; the meaningful predictor is the full deployment configuration of model, backend, and input layout.
 
-\subsection{RQ2: model’s size vs. accuracy.}
-Even though model size can be a determining factor in large language models, for the compact models architecture matters more than parameter count considering caption quality. Results indicate that SmolVLM-256M is better than ViT-GPT2-278M for GIF caption quality on every metric despite having fewer parameters (BLEU-1: 0.597 vs 0.367; CIDEr: 0.569 vs 0.145). In addition, the retrained CNN-LSTM (16.8M) beats ViT-GPT2 on BLEU-1 (0.495 vs 0.367) reflecting a tiny model surpassing a complex VLM model 16 time larger than its size. In our system it is evident that VLMs designed for multimodal pretraining performs better than encoder-decoder, regardless of parameter count.
+\subsection{RQ2: model size vs.\ caption quality}
+For compact models, architecture matters more than raw parameter count. SmolVLM-256M outperforms the slightly larger ViT-GPT2 (278\,M) on every caption-quality metric (BLEU-1 0.597 vs.\ 0.367; CIDEr 0.569 vs.\ 0.145), and the 16.8\,M-parameter CNN-LSTM outperforms ViT-GPT2 on BLEU-1 (0.495 vs.\ 0.367) --- a model sixteen times smaller scoring higher on n-gram precision. The decisive factor is the modality of pretraining: SmolVLM was natively pretrained as a multimodal vision--language model, while ViT-GPT2 is an encoder--decoder pair stitched together from independently pretrained components for image captioning. Within the regimes evaluated here, multimodal pretraining is a stronger lever on caption quality than parameter count.
 
 \subsection{The OCR shadow effect: a deployment principle}
 
-OCRs observed cost is inverse to captioning cost, not because OCR gets cheaper, but because expensive inference hides it. According to the results, OCR adds +157\% to CNN-LSTM total time, +17\% to ViT-GPT2, and -1\% to SmolVLM (within noise). This indicate that the OCR latency is approximately constant where variablity depends on how much OCR overlaps with the captioning forward pass. Hence, auxiliary on-device features (OCR, face detection, scene classification) integrated in the system become latency costeless when the primary model is expensive enough to absorb latency via concurrency. This inverts the usual assumption that expensive models cannot supplement afford extra work.
+The observed cost of OCR is inversely related to captioning cost --- not because OCR itself becomes cheaper, but because an expensive captioner conceals it. OCR added $+$157\% to CNN-LSTM's total per-GIF time, $+$17\% to ViT-GPT2, and $-$1\% (within run-to-run noise) to SmolVLM. The underlying OCR workload is approximately constant; what varies is how much of it overlaps with the captioning forward pass. The deployment implication is striking: when the primary model is expensive enough to fully shadow auxiliary work, additional on-device features such as OCR, face detection, or scene classification become effectively free. This inverts the usual intuition that more expensive models can less easily afford to do additional work.
 
 
 \subsection{Limitations}
@@ -904,8 +915,26 @@ Contextual isolation of GIFs & Construct validity & The TGIF protocol treats eac
 \hline
 \end{longtable}
 \section{Conclusion}
-\section{Future works}
-\subsection{Celebrity detection and familiar face detection}
+% TODO: Write 2--3 paragraphs summarising:
+% 1. The core finding --- within compact on-device captioning, parameter
+%    count is a poor predictor of latency; backend and input layout
+%    dominate. SmolVLM leads on caption quality; ViT-GPT2 leads on page
+%    latency; CNN-LSTM is the best CPU-only compromise.
+% 2. The OCR-shadow observation as a transferable deployment principle.
+% 3. How the work answers RQ1 and RQ2 jointly: no model dominates on
+%    both axes within the parameter regimes considered here.
+TO BE ADDED
+
+\section{Future Work}
+% TODO: Pick from the following seeds and develop one paragraph per item.
+\begin{itemize}
+  \item \textbf{ONNX export of fine-tuned Idefics3.} The fine-tuned SmolVLM-256M could not be deployed in the browser because the Idefics3 architecture is not currently supported by the ONNX export tooling. Once this support lands, end-to-end latency measurements of the fine-tuned model would close the deployment-side gap reported in this thesis.
+  \item \textbf{WebGPU fp16 for SmolVLM.} Switching SmolVLM from fp32 to fp16 once the fine-tuned weights are exportable would be expected to roughly halve the per-GIF forward-pass cost, with a corresponding reduction in the 3-minute page-to-all-accessible time.
+  \item \textbf{Progressive caption streaming.} For SmolVLM in particular, delivering captions as they are produced rather than at batch completion would let the first GIF become accessible after $\sim$18\,s instead of forcing the user to wait for all ten.
+  \item \textbf{In-situ user study.} A study with blind and low-vision participants on naturally embedded GIFs would address the construct-validity threat about contextual integration noted in §6.1.4, distinguishing pixel-level fidelity from caption utility in context.
+  \item \textbf{Celebrity and familiar-face detection.} Compact face-recognition models could be run as a parallel pipeline alongside the captioner, exploiting the OCR-shadow effect identified in this work to add identity information at near-zero additional latency on the more expensive backbones.
+  \item \textbf{Cross-browser evaluation.} All measurements in this thesis were obtained under Chromium 146. As Firefox and Safari WebGPU implementations mature, the latency rankings reported here should be reproduced to assess external validity across the browser population.
+\end{itemize}
 
 
 \printendnotes
@@ -913,7 +942,13 @@ Contextual isolation of GIFs & Construct validity & The TGIF protocol treats eac
 %
 % ==========   Bibliography
 %
-\nocite{*}   % include everything in the uwthesis.bib file
+% TODO: Replace uwthesis.bib with real entries. Required keys used in
+% the body so far: bhatnagar2021, li2016tgif, wohlin2012experimentation,
+% quora_gif_size. Suggested additional citations to add and cite in body:
+% who2019 (World Report on Vision), webaim2026 (WebAIM Million), nielsen1993
+% (Nielsen response-time thresholds), card1983 (Card et al. visual feedback),
+% kim2024igvlm (IG-VLM), zhang2023llovi (LLoVi), beyer2024siglip (SigLIP),
+% laurencon2024idefics3 (Idefics3), smith2007tesseract (Tesseract).
 \bibliographystyle{plain}
 \bibliography{uwthesis}
 %
@@ -921,41 +956,19 @@ Contextual isolation of GIFs & Construct validity & The TGIF protocol treats eac
 %
 \appendix
 \raggedbottom\sloppy
- 
-% ========== Appendix A
- 
-\chapter{Where to find the files}
- 
-The uwthesis class file, {\tt uwthesis.cls}, contains the parameter settings,
-macro definitions, and other \TeX nical commands which
-allow \LaTeX\ to format a thesis.  
-The source to
-the document you are reading, {\tt uwthesis.tex},
-contains many formatting examples
-which you may find useful.
-The bibliography database, {\tt uwthesis.bib}, contains instructions
-to BibTeX to create and format the bibliography.
-You can find the latest of these files on:
 
-\begin{itemize}
-\item My page.
-\begin{description}
-\item[] \verb%https://staff.washington.edu/fox/tex/thesis.shtml%
-\end{description}
+% TODO: Replace this stub with one or more real appendices, e.g.:
+%   - Full hyperparameter tables for the three fine-tuning runs
+%   - OCR pre-processing pseudocode
+%   - The SmolVLM prompt template and ablations
+%   - Caption-quality per-category breakdowns
+% The default uwthesis template ships with an "Appendix A: Where to find
+% the files" describing the class itself; that content has been removed.
 
-\item CTAN
-\begin{description}
-\item[]  \verb%http://tug.ctan.org/tex-archive/macros/latex/contrib/uwthesis/%
-\item[]  (not always as up-to-date as my site)
-\end{description}
-
-\end{itemize}
-
-\vita{Jim Fox is a Software Engineer with IT Infrastructure Division at the University of Washington.
-His duties do not include maintaining this package.  That is rather
-an avocation which he enjoys as time and circumstance allow.
-
-He welcomes your comments to {\tt fox@uw.edu}.
+\vita{%
+% TODO: Replace with the candidate's biographical note. The uwthesis
+% template requires the \vita{} macro to be present.
+TO BE ADDED
 }
 
 
