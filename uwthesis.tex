@@ -43,7 +43,16 @@
 %
  
 \documentclass [11pt, proquest] {uwthesis}[2020/02/24]
- 
+\usepackage{url}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{ragged2e}
+\usepackage{float}
+\usepackage{longtable}  
+
 %
 % The following line would print the thesis in a postscript font 
 
@@ -88,17 +97,15 @@
 %
 % ----- copyright and title pages
 %
-\Title{The Suitability of the \LaTeX\ Text Formatter\\
-  for Thesis Preparation by Technical and\\
-  Non-technical Degree Candidates}
-\Author{Jim Fox}
-\Year{1995}
-\Program{IT Infrastructure}
+\Title{On-Device GIF Captioning for Web Accessibility: Evaluating the Quality–Latency Trade-off Across CNN-LSTM and Compact Vision-Language Models}
+\Author{Patricija Cerkaite}
+\Year{2026}
+\Program{Master of Science in Computer Science \& Software Engineering}
 
-\Chair{Name of Chairperson}{Title of Chair}{Department of Chair}
-\Signature{First committee member}
-\Signature{Next committee member}
-\Signature{etc}
+\Chair{Min Chen}{Acting Associate Chair \& Undergraduate Program Coordinator}{Computing and Software Systems}
+\Signature{Munehiro Fukuda}
+\Signature{Annuska Zolyomi}
+
 
 \copyrightpage
 
@@ -116,31 +123,18 @@
 
 \setcounter{page}{-1}
 \abstract{%
-This sample dissertation is an aid to students who are attempting
-to format their theses with \LaTeX, a sophisticated
-text formatter widely used by mathematicians and scientists everywhere.
- 
-\begin{itemize}
-\item It describes the use of a specialized
-macro package developed specifically for thesis production
-at the University.
-The macros customize \LaTeX\ for the correct thesis style,
-allowing the student to concentrate on the substance of
-his or her text.%
-\footnote{See Appendix A to obtain the source to this
- thesis and the class file.}
-\item It demonstrates the solutions to a variety of
-formatting challenges found in thesis production.
-\item It serves as a template for a real dissertation.
-\end{itemize}
+TO BE ADDED
 }
  
 %
 % ----- contents & etc.
 %
 \tableofcontents
+\clearpage
+
 \listoffigures
 %\listoftables  % I have no tables
+
  
 %
 % ----- glossary 
@@ -150,74 +144,10 @@ formatting challenges found in thesis production.
 \thispagestyle{plain}
 %
 \begin{glossary}
-\item[argument] replacement text which customizes a \LaTeX\ macro for
-each particular usage.
-\item[back-up] a copy of a file to be used when catastrophe strikes
-the original.  People who make no back-ups deserve
-no sympathy.
-\item[control sequence] the normal form of a command to \LaTeX.
-\item[delimiter] something, often a character, that indicates
-the beginning and ending of an argument.
-More generally, a delimiter is a field separator.
-\item[document class] a file of macros that tailors \LaTeX\ for
-a particular document.  The macros described by this thesis
-constitute a document class.
-\item[document option] a macro or file of macros
-that further modifies \LaTeX\ for
-a particular document.  The option {\tt[chapternotes]}
-constitutes a document option.
-\item[figure] illustrated material, including graphs,
-diagrams, drawings and photographs.
-\item[font] a character set (the alphabet plus digits
-and special symbols) of a particular size and style.  A couple of fonts
-used in this thesis are twelve point roman and {\sl twelve point roman
-slanted}.
-\item[footnote] a note placed at the bottom of a page, end of a chapter,
-or end of a thesis that comments on or cites a reference
-for a designated part of the text.
-\item[formatter] (as opposed to a word-processor) arranges printed
-material according to instructions embedded in the text.
-A word-processor, on the other hand, is normally controlled
-by keyboard strokes that move text about on a display.
-\item[\LaTeX] simply the ultimate in computerized typesetting.
-\item[macro]  a complex control sequence composed of 
-other control sequences.
-\item[pica] an archaic unit of length.  One pica is twelve points and
-six picas is about an inch.
-\item[point] a unit of length.  72.27 points equals one inch.
-\item[roman]  a conventional printing typestyle using serifs.
-the decorations on the ends of letter strokes.
-This thesis is set in roman type.
-\item[rule] a straight printed line; e.g., \hrulefill.
-\item[serif] the decoration at the ends of letter strokes.
-\item[table] information placed in a columnar arrangement.
-\item[thesis] either a master's thesis or a doctoral dissertation.
-This document also refers to itself as a thesis, although it
-really is not one.
- 
+\item[argument] TO BE ADDED
+
 \end{glossary}
- 
-%
-% ----- acknowledgments
-%
-\acknowledgments{% \vskip2pc
-  % {\narrower\noindent
-  The author wishes to express sincere appreciation to
-  University of Washington, where he has had the opportunity
-  to work with the \TeX\ formatting system,
-  and to the author of \TeX, Donald Knuth, {\it il miglior fabbro}.
-  % \par}
-}
 
-%
-% ----- dedication
-%
-\dedication{\begin{center}to my dear wife, Joanna\end{center}}
-
-%
-% end of the preliminary pages
- 
- 
  
 %
 % ==========      Text pages
@@ -226,620 +156,757 @@ really is not one.
 \textpages
  
 % ========== Chapter 1
- 
-\chapter {Introduction}
- 
-The utility of a clean, professionally prepared thesis is well
-documented%
-\footnote{See, for example,
-  W.~Shakespeare\cite{Hamlet} for a recent discussion.}
-and, even if you never intend to actually print your thesis,
-you still ought to format it as if that were your intention.
- 
-\TeX\ facilitates that. It is a flexible,
-complete and professional typesetting system.
-It will produce {\bf pdf} output as required by the Graduate School.
 
-\section{The Purpose of This Sample Thesis}
- 
-This sample is both a demonstration of the quality and
-propriety of a \LaTeX formatted thesis and  
-documentation for its preparation.
-It has made extensive use of a custom class file
-developed specifically for this purpose
-at the University of Washington.  Chapter~II discusses
-\TeX\ and \LaTeX.
-Chapter III describes the additional macros and functions
-provided by the custom thesis class file.  Finally, Chapter IV hopes to tie things up.
- 
-It is 
-impossible to predict all the formatting problems one will encounter
-and there will be problems that are best handled
-by a specialist.  
-The Graduate School may be able to help you find help.
-Some departments may also be able to provide \LaTeX\ assistance.
- 
- 
-\section{Conventions and Notations}
- 
-In this thesis the typist
-refers to the user of \LaTeX---the one who
-makes formatting decisions and chooses the appropriate
-formatting commands.
-He or she will most often be the degree candidate.
- 
-This document deals with \LaTeX\ typesetting commands and their
-functions.  Wherever possible the conventions used to display
-text entered by the typist and the resulting formatted output
-are the same as those used by the \TeX books.
-Therefore, {\tt typewriter type} is used to indicate text
-as typed by the computer
-or entered by the typist.
-It is quite the opposite of {\it italics,} which indicates
-a category rather than exact text.  For example,
-{\tt alpha} and {\tt beta} might each be an example of a {\it label}.
- 
- 
-\section{Nota bene}
- 
-This sample thesis was produced by the \LaTeX\ document class it describes
-and its format is consonant with the Graduate School's electronic dissertation guidelines,
-as of November, 2014, at least.
-However, use of this package does not guarantee acceptability
-of a particular thesis.
- 
- 
-% ========== Chapter 2
- 
-\chapter{A Brief \\ Description of \protect\TeX}
- 
-The \TeX\ formatting program is the creation of
-Donald Knuth of Stanford University.
-It has been implemented on nearly every general purpose computer and
-produces exactly the same copy on all machines.
- 
-\section{What is it; why is it spelled that way; 
-and what do
-really long section titles look like in the text and in the
-Table of Contents?}
- 
-\TeX\ is a formatter.  A document's format is controlled
-by commands embedded in the text.  
-\LaTeX\ is a special version of \TeX---preloaded
-with a voluminous set of macros that simplify most
-formatting tasks.
- 
-\TeX\ uses {\it control sequences} to control
-the formatting of a document.  These control sequences are usually
-words or groups of letters prefaced with the backslash character
-({\tt\char'134}).
-For example,
-Figure \ref{start-2} shows the text that printed the beginning
-of this chapter.  Note the control sequence \verb"\chapter" that
-instructed \TeX\ to start a new chapter, print the title, and
-make an entry in the table of contents.  It is an example
-of a macro defined by the \LaTeX\ macro package.
-The control sequence \verb"\TeX", which prints the word \TeX,
-is a standard macro from the {\it\TeX book}.
-The short control sequence \verb"\\" in the title instructed \TeX\ to
-break the title line at that point.
-This capability is an example of an extension to \LaTeX\
-provided by the uwthesis document class.
- 
-\begin{figure}
-\begin{demo}
-\uwsinglespace
-\\chapter\{A Brief\\\\Description of \\TeX\}
+\chapter{Introduction}
+\section{Introduction to the problem}
+	Access to information is integral to freedom of expression and essential for promoting the rule of law and building trust. Many human rights organizations, such as UNESCO, promote the rights and values of information access outlined in Article 19 of the Universal Declaration of Human Rights. This fundamental human right encompasses both the physical and virtual worlds, including the World Wide Web. However, access to information on the World Wide Web differs for visually impaired people. It can be challenging due to slow web accessibility readers, poorly developed websites, and inaccessible website designs. In addition, video and image content, including GIFs (Graphics Interchange Format), often lack alt text or ARIA labels for screen readers, preventing visually impaired individuals from accessing the information. According to statistics, the World Health Organization estimates that "285 million people are estimated to be visually impaired worldwide: 39 million are blind, and 246 million have low vision." That's a large and significant population of users who are missed out on by poorly coded websites, almost the same size as the population of the United States of America.
+\section{Problem description}
+    Recent breakthroughs in large language models have improved access to information on the World Wide Web and the usability of screen readers. According to WebAIM, the prevalence of ARIA labels and descriptions increased 28\% in just the last year. Home pages averaged 31.4 aria-label, aria-labelledby, or aria-describedby attributes in 2026, compared to 25 in 2025. The increase in ARIA labeling may partly reflect the growing use of AI-assisted front-end development and AI generative tools. However, the core issue is not whether AI can describe images, but whether the descriptions are meaningful, trustworthy, and responsive to the actual needs of blind and low-vision users, and crucially, whether they can be delivered fast enough. The constraints of the web environment necessitate minimal resource consumption to maintain prompt responses to user input. Thus, larger AI model integration may negatively affect web response time and introduce a significant quality-versus-latency trade-off for accessibility readers. The aggregate latency of AI inference typically exceeds the acceptable threshold for user-facing applications, generally agreed to be around 100–200 milliseconds to preserve natural interaction perception.
+\section{Previous work on the problem}
+Although research on the correlation between the quality of AI-generated ARIA labels and screen readers' latency is limited, several studies have explored these aspects independently.
 
-The \\TeX\\ formatting program is the creation of
-Donald Knuth of Stanford University.
-\end{demo}
-\label{start-2}
-\caption{The beginning of the Chapter II text}
+One such AI-generated ARIA label study was conducted by the Computing \& Software Systems department at the University of Washington Bothell, with researchers Apoorva Bhatnagar and Min Chen. They made the web more accessible by developing a browser extension that generates GIF captions using a CNN-LSTM architecture. The model outperformed the TGIF-proposed standards and yielded promising results in usability studies. This advancement in web accessibility enabled visually impaired users to access GIF content when the ARIA labels were missing.
+
+Another aspect of this thesis is the latency constraints imposed by integrating AI into accessibility systems. AI-powered screen readers and assistive voice agents require responses within 300–500ms to maintain natural interaction; a threshold grounded in cognitive psychology research on conversational timing. This constraint is particularly demanding because LLM inference alone accounts for approximately 70\% of total pipeline latency in real-time AI systems. Research by Barros et al. further confirms that foundational AI models are computationally intensive and highly sensitive to inference latency, frequently surpassing acceptable thresholds for real-time services. Since GIF captioning embedded in a browser extension constitutes a real-time accessibility service, the tension between model capability and inference speed is central to this thesis.
+
+Existing research treats model latency and caption quality as separate optimization targets; yet for user-facing applications, both dimensions must be considered jointly, as latency-accuracy trade-offs directly determine whether a system is viable in production
+
+\section{Project Objective}
+
+This project lies at the intersection of system latency and the trade-offs between AI-generated GIF caption quality. It aims to explore how model size affects system latency. The assumption is that larger models, which produce higher-quality GIF captions, have disproportionately high latency. Meanwhile, small and compact models can caption GIFs in a timely manner, albeit at the expense of caption quality. These assumptions enable the exploration of the optimal model size for the accessibility reader system, ensuring that GIF descriptions are meaningful and delivered fast enough for the user. The table below illustrates these assumptions and research questions that might not only find the best model for usability but also answer the question is it possible for complex VLMs to be more efficient and accurate than basic CNN - LSTM models.
+\begin{table}[ht]
+\centering
+\caption{Research Questions}
+\label{tab:research_questions}
+\begin{tabular}{|p{0.46\textwidth}|p{0.46\textwidth}|}
+\hline
+\textbf{Motivation} & \textbf{Research Question} \\ \hline
+
+Larger machine learning models might negatively impact GIF screen readers' performance due to limited web resources. 
+& RQ1: How does the machine learning model's size affect the GIF websites' load latency? \\ \hline
+
+Larger machine learning models might have higher accuracy in the content generated by the GIF accessibility reader. 
+& RQ2: How does the machine learning model's size affect the GIF captions' accuracy? \\ \hline
+
+\end{tabular}
+\end{table}
+
+This project also aims to improve a browser extension that generates GIF captions using a CNN-LSTM architecture developed by Apoorva Bhatnagar and Min Chen in the Web Accessibility Research. The improvement focuses on reducing the extension system’s latency, measured from page refresh until the GIF Accessibility State is ready. The goal is to minimize users' waiting time while incurring only a small loss in GIF caption accuracy.
+
+
+
+% ==========   https://arxiv.org/html/2504.03708v1$
+% ==========  https://webaim.org/projects/million/$
+
+\chapter{Related Works and Background}
+
+This work relies heavily on the GIF Accessibility extension developed by Apoorva Bhatnagar and Min Chen. The original system uses a CNN-LSTM architecture to generate descriptive texts for GIF images. It outperformed the state-of-the-art Tumblr-GIF research with 7\% improvement over BLEU accuracy metric, 6\% improvement over ROUGE, and 10\% improvement over METEOR. Despite being the benchmark system for GIF captioning, it has some areas for improvement. 
+
+  The existing system exhibits a critical latency problem: the time from page load to accessibility-ready output is 40 seconds. This exceeds the 2-second threshold considered acceptable for web interactions, making the tool impractical for real-world screen reader use. Recent advances in local model inference address this problem on multiple fronts which includes running models on-device eliminates cloud round-trip latency, reduces per-inference cost, and removes the privacy risks associated with transmitting user browsing data to external servers. In addition, Newly released vision-language models (VLMs) present an opportunity to revisit GIF captioning, offering the potential to improve caption accuracy beyond what earlier CNN-LSTM architectures could achieve. Together, these developments motivate a re-evaluation of the captioning pipeline, finding the optimal solution for the GIF captions quality and systems latency.
+
+\section{On-Device Inference for Low-Latency Captioning}
+
+Due to utilization of AI and Cloud services the GIF accessibility extension exceeds the industry threshold 20 times to load 10 GIF captions. This latency challenge is not unique to this system. The W3C have been coming with the ways to reduce latency in real time systems. The W3C's working document on AI and accessibility explicitly identifies on-device Neural Processing Units as a means of reducing latency for live captioning, noting that local inference holds "profound" potential for web accessibility. These latency optimizations are considered not only within the W3C group but also in a research. A study on Edge-First Language Model Inference states that cloud-based inference introduces non-negligible round-trip times that hinder real-time applications, while edge deployment using Small Language Models addresses latency, cost, and data locality simultaneously. In this case, the optimization techniques can be  applied to the existing GIF accessibility extension where the user device and a browser serve as an edge in the system.
+
+\section{Compact Vision-Language Models (VLM)}
+Recent breakthough in vision language models requires reevaluation of current CNN-LSTM benchmark model for GIF captioning. Even though Web constraints require small size models, newly released work on small VLMs suggest some models improve caption quality without compromising latency. For example, SmolVLM-256M  has redefined the boundary of compact vision-language modelling: at just 256M parameters and under 1GB GPU memory, it outperforms models 300 times its size while remaining deployable in browser environments via WebGPU. Such compact VLMs demonstrate that image captioning is now achievable within edge size constraints, eliminating both cloud round-trip latency and the privacy risks of transmitting browsing data to external servers.
+
+\section{Embedding Temporal Understanding in VLMs}
+Even though recently released VLMs are well optimized for image captioning, the nature of GIF requires more than just an image caption. By the definition, GIF combines multiple images into a single file to create a looping animation or a "flipbook" effect. That means that GIF contains temporal information within the images that shall be understood by the VLM. There are several researches made on the temporal knowledge embeddng within the VLM. One of such study is G-VLM (Image Grid VLM) where video is transformed into a single composite image by arranging multiple frames in a grid layout. The results surpasses existing methods in nine out of ten benchmarks across ten zero-shot video question answering benchmarks. Another study on "LLoVi-style" pipelines proposes a method where video captioners transformed videos into text descriptions with details for LLMs to summarize, and enhanced long-range video understanding. Both of these methods are candidates for this project's methodology that will be discussed in the next chapter.
+
+\chapter{Research Methods}
+
+This chapter describes the research methods employed to evaluate GIF captioning for web accessibility across three model architectures. It covers the browser extension infrastructure used as the runtime environment for local inference, the model selection criteria and dataset used for training and fine-tuning, the OCR component for embedded text detection, and the quantitative metrics used to assess both caption quality and system latency.
+
+
+\section{GIF Captioning}
+GIF Captioning is done entirely by the Machine learning models including more complex VLM models. Hence, the accuracy of the captions depends on the model selection.
+\subsection{Machine Learninf Model Choice}
+The ML model selection for GIF captioning was done referring to the given browser extension constraints and research questions. Hence, the model must download within 40s on first install, fit in the GPU memory available on consumer devices, and run inference within the latency budget required for accessibility use. For these requirements, four practical criteria were applied:
+\begin{itemize}
+    \item \textbf{Total weights size.} A target ceiling of approximately 1~GB (quantized) was set, balancing inference speed, first-load download time and on-device memory footprint.
+    \item \textbf{ONNX availability.} The model must have a maintained ONNX-format port compatible with ONNX Runtime Web and transformers.js.
+    \item \textbf{Temporal handling.} The model must be compatible with a strategy for processing multiple GIF frames, either natively or via image-grid composition or per-frame caption aggregation.
+    \item \textbf{Open licensing.} The model must be released under a permissive open-source license to allow fine-tuning on GIF-specific data, redistribution within a browser extension, and deployment without dependence on external APIs. This requirement rules out proprietary models such as GPT-4V and Gemini, even where their captioning quality may exceed open alternatives.
+\end{itemize}
+Based on the given criteria and literature study we have decided to use the following models architecture for the GIF Captioning: CNN-LSTM (Baseline), ViT-GPT2 and SmolVLM-256M.
+
+\subsubsection{CNN-LSTM (Baseline)}
+
+A CNN-LSTM model is a hybrid deep learning architecture that combines Convolutional Neural Networks (CNNs) for spatial feature extraction with Long Short-Term Memory (LSTM) networks for modeling temporal or sequential dependencies. In our project, CNN-LSTM model is a retrained version of the architecture used in the baseline GIF accessibility extension. It uses an EfficientNet-B0 visual encoder with a bidirectional BiLSTM and attention-based decoder, trained end-to-end on the TGIF dataset, where each GIF is split in 16 frames. This model is included as the lightweight baseline (16.8M parameters), representing the smallest size tier and the only architecture with native temporal modeling via the LSTM. This model allows us not only to compare the initial system's performance (improves research validity), but also serves as a contrast architecture to bigger VLM models.
+
+\subsubsection{ViT-GPT2}
+The ViT-GPT2 model combines a Vision Transformer (ViT) to understand images and a GPT-2 model to generate captions. It was first released in 2019, where the research work evaluated the ViT-GPT-2 image captioning model against benchmarks, including Flickr8k. This model excels with BLEU-4 at 39.76 and METEOR at 52.30, bridging visual-textual gaps effectively. Since the ViT encoder accepts only a single 224×224 px image, GIF temporality is handled externally by composing six sampled frames into a 3×2 grid before captioning, following the IG-VLM strategy. Even though research suggests that ViT-GPT2 is not extremely efficient in the temporal image understanding, it's size and abilty to caption the images is a good fit in this research for system's latency evaluation.
+
+\subsubsection{SmolVLM-256M}
+SmolVLM-256M is a recent compact vision-language model based on the Idefics3 architecture, pairing a SigLIP visual encoder with a SmolLM2 language decoder. It is selected as the highest-quality candidate for browser deployment, with native multi-image support that enables direct processing of multi-frame GIFs as a 4×4 grid of 16 frames. This 16-frame input allows for comparison of the caption quality directly to the baseline CNN-LSTM architecture. Although the original SmolVLM-256M model is ONNX-exportable, the fine-tuned Idefics3 architecture is currently unsupported by the standard tooling. This constrains how the fine tuned model can be deployed in the browser, but does not limit the analysis of latency (discussed further in the evaluation chapter).
+
+\begin{table}[h]
+\centering
+\caption{Architectural comparison of GIF captioning models evaluated in this work.}
+\label{tab:model-comparison}
+\small
+\begin{tabular}{|l|c|c|c|}
+\hline
+ & \textbf{CNN-LSTM} & \textbf{ViT-GPT2} & \textbf{SmolVLM-256M} \\
+\hline
+Backbone & EfficientNet-B0 + BiLSTM & ViT + GPT-2 & Idefics3 \\
+Parameters & 16.8M & 278M & 256M \\
+Model size & 73 MB & \textasciitilde 240 MB & \textasciitilde 500 MB \\
+Native multi-frame & Yes (BiLSTM) & No & Yes (Idefics3) \\
+Frame strategy & 16 frames sequential & 6-frame $3{\times}2$ grid & 16-frame $4{\times}4$ grid \\
+Fine-tuning & Full retraining & LoRA & LoRA \\
+ONNX export & Supported & Supported & Limited \\
+Backend & WASM & WebGPU & WebGPU fp16 \\
+\hline
+\end{tabular}
+\end{table}
+
+
+\subsubsection{Other Model Consideration}
+
+Other models were considered for this project, but they did not fit the project requirements. One such model is Bootstrapping Language-Image Pretraining (BLIP), developed by Salesforce. This model is a strong captioner and is commonly cited as a baseline. However, BLIP is difficult to fine-tune due to its complex Q-Former architecture and would require substantial computational power beyond the limits of this project. Another model that was considered is the Generative Image-to-text (GIT) model developed by Microsoft Research, a 129M-parameter generative image-to-text transformer. Unlike ViT-GPT2, GIT does not have a pre-converted ONNX checkpoint distributed for transformers.js, requiring manual export and limiting the system's latency evaluation. Lastly, larger open VLMs such as LLaVA, Qwen2-VL, and InternVL can achieve state-of-the-art captioning quality, but their smallest practical variants (2B--7B parameters) exceed the size budget for browser deployment. In addition, proprietary models such as GPT-4V, Gemini, and similar API-only models are excluded by the open-licensing requirement, regardless of captioning quality, since they cannot be deployed on-device or fine-tuned.
+
+\subsection{Dataset}
+
+The Dataset used to retrain the CNN-LSTM and fine-tune the selected VLMs is the same as in Apoorva's initial research and system - Tumblr GIF (TGIF) Dataset. The Tumblr GIF (TGIF) dataset contains 100K animated GIFs and 120K sentences describing visual content of the animated GIFs. These animated GIFs were collected from Tumblr, randomly selected from posts published between May and June of 2015. 
+
+The dataset is in CSV format, providing URLs to animated GIFs with the assigned sentences, with captions separated by end-of-line characters. This is an example of one caption: 
+
+
+\sloppy
+1. \url{https://38.media.tumblr.com/9f6c25cc350f12aa74a7dc386a5c4985/tumblr_mevmyaKtDf1rgvhr8o1_500.gif} a man is glaring, and someone with sunglasses appears.\\
+
+
+These captions were collected via crowdsourcing using a carefully designed annotation interface that improves the quality of the dataset. Most importantly, the dataset authors define training, validation, and testing splits: one sentence per animated GIF is used for training and validation, and three sentences per GIF for testing. 
+
+
+
+\subsection{Use of OCR for Text Detection}
+
+Although the VLM is the primary captioning component, it does not reliably read text embedded within GIF frames, which is a common feature of GIFs. Modern VLMs vary in OCR capability, but smaller compact models (such as the ones evaluated in this work) generally lack the resolution and training data to transcribe in-image text accurately. To make these GIFs fully accessible, an Optical Character Recognition (OCR) stage is needed alongside the machine learning model.
+
+In the original GIF accessibility extension, OCR was performed using Google Cloud Platform's Vision OCR API. This is not viable in the present work, since the project's privacy and latency goals require all inference to happen on-device, with no external network calls. Hence, this project uses Tesseract OCR via the \texttt{tesseract.js} library, a WebAssembly port of the Tesseract engine. Tesseract was originally developed at HP, open-sourced in 2005, and has been maintained by Google since 2006. From version 4 onwards it uses an LSTM-based recognition network. Tesseract is selected because it satisfies  systems criteria: it runs entirely in the browser via WebAssembly, is distributed under the permissive Apache 2.0 license, has a compact memory footprint, and provides reliable English text recognition. Cloud-based OCR services such as Google Vision are likely to produce more accurate results in adversarial conditions (low contrast, stylised fonts), but their use would conflict with the on-device deployment requirement that motivates this work.
+
+
+\section{Browser Extension}
+Browser extension architecture is fundamental for systems latency optimization and user experience. By the definition, a browser extension is a small software program built on web technologies (HTML, CSS, JavaScript) that customizes and adds functionality to the browser. It can be used in various browsers such as Chrome, Edge, Firefox. In this project, the browser extension serves as the runtime environment for the ML model, delivering GIF captions to the end user.
+
+Unlike the baseline system, which extracts a fixed number of GIF frames and sends them to a cloud API, the proposed pipeline performs frame sampling and inference entirely in the browser. To run the Vision Language models locally we chose Open Neural Network Exchange (ONNX) with Web Graphics Processing Unit (WebGPU) or WebAssembly (WASM) libraries. The ONNX Runtime Web is a JavaScript library that enables  deployment of machine learning models directly in web browsers, offering multiple backends leveraging hardware acceleration. For CPU inference, it compiles the native ONNX Runtime CPU engine into the WASM backend. For GPU inference, the runtime translates the ONNX graph into WebGPU compute shaders, which are then run on the GPU. The browser compiles these kernels, and after a "warm-up" on the first call, they run at interactive speeds. By doing that, ONNX Runtime Web can effectively run common machine learning models and it has been widely adopted by various web applications such as Transformer.js. In this way, ONNX combined with WebGPU or WASM eliminates the cloud round-trip that dominates the baseline system's 40-second latency and removes the need to transmit user browsing data to external servers. The technical implementation of this approach, including the extension's components and the ML runtime stack, is described in Chapter 4.
+
+\section{Research Metrics}
+\subsection{Independent Variable}
+
+The independent variable in this study is the captioning model architecture, taken as a whole design configuration defined as a complete design configuration that encompasses deployment backend.
+
+Ideally, the independent variable would be the model architecture alone, with all other properties held constant. In practice this is not achievable as each architecture comes with characteristic constraints on parameter count, training data, and supported deployment backends. These properties cannot be decoupled without producing models that no longer represent realistic deployment options.
+
+The configurations evaluated are summarised:
+
+
+\begin{itemize}
+    \item \textbf{Baseline.} The original CNN-LSTM model deployed in the GIF accessibility extension by Bhatnagar and Chen \cite{bhatnagar2021}, hosted on a cloud API server.
+    \item \textbf{CNN-LSTM (retrained).} A reimplementation of the baseline architecture (EfficientNet-B0 + BiLSTM with attention), exported to ONNX and deployed in the browser via WebAssembly.
+    \item \textbf{ViT-GPT2.} An encoder-decoder vision-language model combining a Vision Transformer encoder with a GPT-2 decoder, deployed via WebGPU.
+    \item \textbf{SmolVLM-256M.} A compact vision-language model based on the Idefics3 architecture, with native multi-image support, deployed via WebGPU.
+\end{itemize}
+
+\subsection{Dependent Variable}
+The dependent variables in this study allow us to answer the research questions. These dependent variables measure two dimensions: the GIF accessibility readers' accuracy and performance. Each dimension focuses only on the quantitative metrics.
+
+The dependent variables of the accuracy dimension consist of the GIF captions accuracy metrics: BLEU, ROUGE, CIDER and METEOR. These metrics are standard evaluation metrics for assessing the quality of text generation in machine learning models. This evaluation framework is widely adopted standards for evaluating generated text in image and video captioning. Its use here serves two purposes: providing a in depth understanding of caption quality (covering n-gram precision, recall, semantic similarity, and image-specific consensus), and enabling direct comparison with the original baseline system, which was evaluated using the same metrics.
+
+Furthermore, the performance (speed) dimension uses a quantitative latency to assess the impact of the newly developed system. In this case, the quantitative dependent variable is the Page-to-accessible time metric, which measures the time in seconds from the refreshed page to the page being accessible. Although page-to-accessible time is not a standard Web Vitals metric, it is conceptually related to Time to Interactive (TTI) and Largest Contentful Paint (LCP): each measures when a user can begin meaningfully consuming page content. In this work the metric is adapted to reflect when content becomes accessible to assistive technologies rather than to a sighted user.
+\begin{table}[h]
+\centering
+\caption{Dependent variables measured in this study.}
+\label{tab:dependent-variables}
+\small
+\begin{tabular}{|l|l|l|l|}
+\hline
+\textbf{Dimension} & \textbf{Metric} & \textbf{Unit} & \textbf{What it captures} \\
+\hline
+\multirow{4}{*}{Quality} 
+ & BLEU & 0--1 & N-gram precision against references \\
+ & ROUGE-L & 0--1 & Longest common subsequence overlap \\
+ & METEOR & 0--1 & Semantic similarity (synonyms, stemming) \\
+ & CIDEr & 0--$\sim$10 & TF-IDF-weighted consensus, image-specific \\
+\hline
+Speed & Page-to-accessible time & seconds & Time from page load to all GIFs captioned \\
+\hline
+\end{tabular}
+\end{table}
+
+\chapter{System design and Architecture}
+In this section, we discuss the design and architecture of our 3 systems: "Local GIF Image Descriptor”, along with the architecture and the inner workings of different components present in it. The design is based on the results of our research and experiments. Each system consists of two main components: a machine learning model responsible for generating GIF captions, and a Chrome browser extension that hosts the model and delivers captions to the end user.
+\section{ML Development Environment}
+As discussed in the Chaper 2, this project uses TGIF dataset for the Machine Learning models development. Since TGIF data set was published 10 years ago, not all the GIFs are currently usable. Some GIFs links are expired or GIFs are not accessible, such entries would introduce noise into training, as the model would receive no valid visual input for the associated caption. Hence it was necessary to clean and pre-process the TGIF data set based on the following criteria:
+\begin{itemize}
+    \item \textbf{File size.} GIFs smaller than 5KB were discarded.  The GIF specification permits valid files as small as 26 bytes, meaning a server can return a technically valid minimal GIF as an error response. In practice, broken Tumblr URLs in the TGIF dataset return responses as small as 21 bytes.
+    \item \textbf{Frame count.} GIFs with fewer than 2 frames were discarded. This removes static images misidentified as GIFs.
+    \item \textbf{Pixel variance.} GIFs were discarded if the first frame, resized to 64$\times$64 pixels, had a pixel standard deviation below 15. This threshold removes visually uniform frames, which are commonly associated with placeholder images, blank frames, or corrupted previews and therefore provide little useful visual information for caption generation.
+\end{itemize}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{tgif_filtering_final (1).png}
+    \caption{TGIF dataset filtering. Left: a Tumblr placeholder returned for 
+    removed content, measuring 4.6~KB with a single frame — failing two of 
+    the three filtering criteria and discarded. Right: a representative valid 
+    TGIF animated GIF (935.8~KB, 23 frames), with four evenly sampled frames 
+    shown. The typical animated GIF on the web ranges from 300 to 800~KB 
+    \cite{quora_gif_size}, making the 5~KB threshold conservative by a factor 
+    of 60 or more.}
+    \label{fig:tgif_filtering}
 \end{figure}
- 
-Most of the time \TeX\ is simply building paragraphs from
-text in your source files.  No control sequences are involved.
-New paragraphs are indicated by a blank line in the
-input file.
-Hyphenation is performed automatically.
- 
-\section{\TeX books}
- 
-The primary reference for \LaTeX\ is Lamport's second edition
-of the \textit{\LaTeX\ User's Guide}\cite{Lbook}.
-It is easily read and should be sufficient for thesis formatting.
-See also the \textsl{\LaTeX\ Companion}\cite{companion} for descriptions
-of many add-on macro packages.
 
-Although unnecessary for thesis writers, the \textsl{\TeX book}
-is the primary reference for \TeX sperts worldwide.
- 
-\section{Mathematics}
- 
-The thesis class does not expand on \TeX's
-or \LaTeX's
-comprehensive treatment of mathematical equation printing.%
-\label{c2note}\footnote{%
-% a long footnote indeed.
- Although many \TeX-formatted documents contain no
- mathematics except the page numbers, it seems appropriate
- that this paper, which is in some sense about \TeX,
- ought to demonstrate an equation or two.  Here then, is a statement 
- of the {\it Nonsense Theorem}.
- 
- \smallskip
- \def\RR{{\cal R\kern-.15em R}}
- {\narrower\hangindent\parindent Assume a universe $E$ and a symmetric function
-  $\$$ defined on $E$, such that for each $\$^{yy}$ there exists a
-  $\$^{\overline{yy}}$, where $\$^{yy} = \$^{\overline{yy}}$.
-  For each element $i$ of $E$ define
-  ${\cal S}(i)=\sum_i \$^{yy}+\$^{\overline{yy}}+0$.
-  Then if $\RR$ is that subset of $E$ where $1+1=3$,
-  for each $i$
-  $$\lim_{\$\to\infty}\int {\cal S}di =
-      \cases{0,&if $i\not\in\RR$;\cr
-             \infty,&if $i\in\RR$.\cr}$$
-  \par}} % end of the footnote
+The preprocessed dataset was used for model training and fine-tuning on an NVIDIA A100 GPU, accessed via Google Colab Pro. All the preprocessed features and grid images were cached to Google Drive, enabling persistent storage across Colab sessions and fast data access within the same Google Cloud infrastructure.
+
+\section{Extension Development Environment}
+
+The browser extension was developed locally on a laptop equipped with an NVIDIA GeForce RTX 3080 Ti GPU, an Intel Core i9 processor, and 32 GB of RAM, running Manjaro Linux with kernel 6.12. Development was carried out using Chromium version 146.0.7680.153. These configurations provides hardware-accelerated WebGPU support, which is essential for running local GPU inference within the browser extension.
+
+\section{3 Different Configurations}
+ In total, three browser extension configurations were developed, each tailored to a specific model architecture: CNN-LSTM, ViT-GPT2, and SmolVLM-256M. These systems are described in the following subsections, each covering the model architecture, fine-tuning procedure, and browser extension implementation.
+\subsection{CNN-LSTM System}
+The very first system built in this project is a re-implementation of the original CNN-LSTM model. The CNN-LSTM system enables not only an assessment of local inference speed relative to the original cloud-based deployment, but also a direct comparison of GIF caption quality between a traditional recurrent architecture and the two modern vision-language models evaluated in this thesis.
+\subsubsection{Model Modification}
+CNN-LSTM is a two-stage architecture where CNN encodes visual content and LSTM generates captions. In simple words, CNN serves as the "eyes" and LSTM works as the "voice" for GIF captioning. As in the original baseline work, model receives 16 extracted frames from the GIF. Per each frame the EfficientNet-B0 (CNN encoder) extracts spatial features as 1,280-dim vector. These features are processed further by BiLSTM encoder + Attention + LSTM decoder sub-architecture. In the first step of this sub-architecture, the BiLSTM encoder processes 16 frame feature vectors by reading sequences forward and backward producing hidden state per frame with size 1,024. Then the Attention mechanism learns which frames are the most relevant for generating current word and produces weight context vector. This allows LSTM decoder to focus on only relevant frames and lastly generate a caption by providing one word at the time using GloVe 300D pre-trained embeddings. This architecture keeps the model unadjusted from the baseline for the further GIF caption comparison and model development.\\
+The reimplementation of the CNN-LSTM baseline follows the architecture and training procedure of Bhatnagar et al. (2021), with input data structured identically to ensure a controlled and directly comparable evaluation. Firstly, we used the original TGIF data set where 16 evenly spaced frames were extracted from each GIF via PIL. In addition, each frame was resized to 224×224, passed through frozen EfficientNet-B0 to obtain features as discussed above. The feature tensor per GIF produced by EfficientNet-B0 encoder was stored to Google Drive with the shape (16, 1280). The final training dataset consist of 75,547 GIFs for training and 3,976 GIFs for validation, which is the same official 80K TGIF training split as Bhatnagar. We used this TGIF data set to fully retrain the CNN-LSTM model from random initialisation. During the training, the Glove embeddings were frozen. Meanwhile the core of the model was trained using Adam optimizer $(lr=1e-3, weight_decay=1e-5)$ with a batch size of $32$. As in the baseline model there were 10 epochs total with the gradient clipping where $max norm=5.0 $ to prevent exploding gradients in LSTM. Overall, the architecture is the same as the baseline model we just slightly increased the tokens from 16 to 20 and instead of SDG optimizer used Adam to obtain faster convergence, adaptive learning rates, increase stability with smaller batch sizes. Due to the overfitting the final model was saved after the epoch 6 and deployed to the Hugging Face platform for the further use.
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.85\textwidth]{cnnlstm_loss_curves.pdf}
+    \caption{Training and validation loss curves for the reimplemented CNN-LSTM model 
+    trained on the TGIF dataset over 10 epochs (75,354 training samples). Training loss 
+    decreases steadily from 3.44 to 2.18. Validation loss reaches a minimum of 3.12 at 
+    epoch 6, after which it begins to increase — indicating overfitting in later epochs.}
+    \label{fig:cnnlstm_loss}
+\end{figure}
+
+\subsubsection{CNN-LSTM Chrome Extension}
+Unlike the CNN-LSTM baseline browser extension, the remodeled extension runs the CNN-LSTM only locally. It automatically generates and injects alternative text for animated GIF images encountered on any webpage without requiring any remote inference or data transmission. On the extension's startup the service worker activates and immediatly creates an offscreen document. This offscreen document begins downloading the CNN-LSTM model: EfficientNet-B0 encoder, BiLSTM encoder, LSTM decoder from the HuggingFace platform. (Patricijia/cnn-lstm) which requires internet. Once the model is downloaded, it is cached by Trasnformers.js in browser cache such that subsequent loads can use the cache and hence no re-download would be required. The OCR engine is also loaded at this point concurrently and runs in parallel with EfficientNet feature extraction. After these initial steps the GIF captioning does not need any required remote connection dedicated specifically for the extension.
+
+When user visits a webpage, the extension injects a content scrip into every page at the $document_idle$ state. The extension then further scans The Document Object Model (DOM) for \texttt{<img>} elements with \texttt{.gif} extension. Mutation Observer further watches for GIFs loaded after the innitial page render (covers SPAs, infinite scroll, dynamically loaded content). Each detected GIF URL is sent to the inference pipeline which is returns a caption generated by CNN-LSTM.
+
+The inference pipeline starts at the 3 different ONNX sessions. There is a separate session running each part of the model: extracting frame features (EfficientNet-B0 encoder), encoding 16-frame sequence (BiLSTM encoder) and generating caption tokens (LSTM decoder). The ONNX uses WASM (CPU) to run different part of the models, creating three different WASM sessions that are stateless and independent. In this way multiple GIFs (converted into 16 evenly spaced frames) can dispatched simultaneously and processed in parallel. When the GIF is processed this inference pipeline returns GIF caption that is injected directly into the live DOM by setting the \texttt{alt} and \texttt{aria-label} attributes on the existing \texttt{<img>} element simultaneously.
+
+\subsection{ViT-GPT2 System}
+\subsubsection{Fine-Tuning and Model Modification}
+As discussed in the Research Method chapter, ViT-GPT2 architecture is based on the 2 components: encoder and decoder. In simple words, encoder is the "eyes" of the model and decoder is the "voice" that describes images. In the encoder, Vision Transformer (ViT), images are divided into fixed-size 2D patches (e.g., \(16 \times 16\) pixels), flattening them, and projecting them into 1D embeddings to serve as input sequences. These sequences are passed onto the decoder GPT-2, which generates autoregressive text conditioned on visual features. In practice this architecture is well suited for the images, but not videos since standard ViT encoders treat videos as a collection of independent images rather than a continuous stream.
+
+Since ViT-GPT2 was designed for static single-image captioning rather than temporal sequence understanding, adapting it for GIF captioning requires more than fine-tuning. Before fine-tuning step, we performed spatial grid construction to encode temporal information within a single image. This spatial grid construction, was done using initial 16 grid images dataset obtained during exploratory data analysis. These initial grids were used to extract 6 evenly spaced frames at the indices {0,3,6,9,12,15}. The 6 frames were put into a newly formed grid with the padding of 4px. The final image consists of 3 columns x 2 rows layout with a cell size of 128 x 128 px, totaling final resolution of 512×512 px. The data set of new grids was structured with 75547 training and 3976 validation grids using the official 80,000-sample training split and used further in the model's fine-tuning.
+
+ViT-GPT2 has been shown to degrade in performance on domain-specific data without adaptation, making fine-tuning on the TGIF dataset a necessary step(). The fine-tuning was performed using Low-Rank Adaptation (LoRA), applied to the GPT-2 decoder's attention projection layers with rank $r=16$, scaling factor $\alpha=32$, and dropout $p=0.05$. In addition, to minimize GPT2 hallucinations the maximum tokens were set to 20 as TGIF captions are relatively short. In contrast, the ViT encoder was kept frozen throughout training, as its patch-based visual features are general enough to transfer without domain-specific adaptation and it downsizes 512 x 512 px frames to 224x224 px internally. In this case, using only LoRA substantially reduced the number of trainable parameters compared to full fine-tuning and lowered both compute cost and overfitting risk on a GIF dataset. Lastly, after 3 epochs of training the fine-tuned ViT-GPT2 model was deployed to hugging face for the further use in the extension.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.85\textwidth]{vitgpt2_loss_curves.png}
+    \caption{Training and validation loss curves for ViT-GPT2 fine-tuned on the TGIF dataset over 14,100 steps (3 epochs, 75,547 training samples). Training loss decreases from 4.18 to 2.51. Validation loss plateaus after step 9,000 at approximately 2.77, indicating early convergence.}
+    \label{fig:vitgpt2_loss}
+\end{figure}
+
+\subsubsection{ViT-GPT2 Chrome Extension}
+The ViT-GPT2 Chrome extension implements a fully local GIF captioning pipeline, automatically generating and injecting alternative text for animated GIF images. Similarly to the CNN-LSTM, the model is downloaded once on first load and subsequently cached by Transformers.js in the browser cache, eliminating the need for re-downloading on subsequent uses. On startup the service worker activates and immediately creates an offscreen document. This offscreen document begins downloading the fine-tuned ViT-GPT2 fine-tuned model (Patricijia/vitgpt2-gif-descriptor from HuggingFace) which requires internet. In addition, OCR engine is also loaded at this point concurrently. After these initial steps, the GIF captioning does not need any  dedicated remote connection. When user visits a webpage a content scrip is injected into every page at the $document_idle$ state. The extension then further scans The Document Object Model (DOM) for \texttt{<img>} elements with \texttt{.gif} extension. Mutation Observer further watches for GIFs loaded after the innitial page render (covers SPAs, infinite scroll, dynamically loaded content). Each detected GIF URL is sent to the inference pipeline which is returns a caption generated by ViT-GPT2 model. 
+
+The inference pipeline starts at the ONNX Session that serves as the foundation for the entire process. The ViT-GPT2 model is exported as a single ONNX session and loaded via Transformers.js as image-to-text pipeline. The inference pipeline receives GIFs converted to 512×512 grid image of 6 frames at {0,3,6,9,12,15}, constructed identically to fine-tuning. For each GIF, ONNX session uses WebGPU backend to run the ViT-GPT2 model. Unlike the CNN-LSTM extension, the ViT-GPT2 ONNX session does not run on the CPU, instead it uses WebGPU, which is necessary given the autoregressive nature of GPT-2 decoding where each token requires a full transformer forward pass. Even then, each GIF can be processed simultaneously on GPU, because the single ONNX session remains stateless and multiple run() calls can be dispatched concurrently. This inference pipeline returns GIF captions that are injected directly into the live DOM by setting the \texttt{alt} and \texttt{aria-label} attributes on the existing \texttt{<img>} element simultaneously.
+
+\subsection{SmolVLM-256M}
+\subsubsection{Model development}
+
+SmolVLM-256M is a modern vision-language model (VLM), fundamentally different from both CNN-LSTM and ViT-GPT2. The model consists of SigLIP vision encoder and Idefics3/Llama-based language decoder. In this case, SigLIP encoder is the "eyes", which produces visual embeddings meanwhile the language decoder is the "voice", which generates caption conditioned on visual and text tokens. When the image is passed to SigLIP vision encoder, it processes it as patches and produces patch-level visual embeddings. These embeddings are further passed to Llama-based autoregressive decoder, which generates the caption token by token, attending to both the visual patch embeddings and the preceding text tokens at each generation step. That means, the model is able to generate caption conditioned on both visual tokens and text prompt. Unlike CNN-LSTM and ViT-GPT2 which take image only as input, SmolVLM takes image and text prompt. In this case we set the prompt as follows:
+
+\texttt{"These frames are from an animated GIF, ordered left to right over time.
+Describe what is happening in a short, simple sentence."}
+
+This prompt instructs model about temporal ordering of frames and serves as an architectural advantage, where model receives task context, not just visual input.
+For the visual input we used similar temporal layout as in the ViT-GPT2 model with a slightly more complex grid configuration. Since SmolVLM's multi-patch processing can meaningfully use higher resolution images, we pass 4×4 layout grid consisting of 16 frames instead of just 6. Final resolution of each grid image is 908×908 px which allows model retain spatial detail. The use of 16 frames also aligns with the CNN-LSTM baseline, which processes 16 frames sequentially, enabling higher detail and a more consistent temporal representation. The final fine-tuning data set for SmoLVLM model remain the same of the official 80K TGIF split (same as CNN-LSTM and ViT-GPT2).
+Similarly to the ViT-GPT2 model, SmolVLM-256M requires fine-tuning to align its 
+language generation with the TGIF caption distribution, matching the short, lowercase, descriptive style characteristic of the dataset. LoRA was applied to the model's attention  projection layers: \texttt{q\_proj}, \texttt{k\_proj}, \texttt{v\_proj}, and \texttt{o\_proj}, with rank $r = 8$, scaling factor $\alpha = 16$, and dropout $p = 0.05$.  The rank is lower than that used for ViT-GPT2 ($r = 16$), as SmolVLM is a natively  multimodal model requiring less domain adaptation. As with ViT-GPT2, only the LoRA adapter weights are updated during training, with the base model weights remaining frozen  throughout 3 epochs. Since SmolVLM terminates generation natively via its end-of-sequence token; a ceiling of 2048 tokens was set as a precaution only. The fine-tuned model was not published to HuggingFace due to the absence of ONNX export support for the Idefics3 architecture, and was therefore used exclusively for offline caption quality evaluation rather than browser deployment.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.85\textwidth]{smolvlm_loss_curves.pdf}
+    \caption{Training and validation loss curves for SmolVLM-256M fine-tuned on the 
+    TGIF dataset over 14,000 steps (3 epochs). Training loss decreases sharply from 
+    4.66 to 0.28, a reduction of 93.9\%. Validation loss converges to 0.29, with a 
+    final train--eval gap of 0.008, indicating no meaningful overfitting.}
+    \label{fig:smolvlm_loss}
+\end{figure}
+
+\newpage
+\section{OCR: Optical Character Recognition}
+Optical Characted Recognition is one of the key parts for describing GIF. As described previously OCR in this project is done using Tesseract.js library and frame extaction. Firstly, the system extracts 2 frames: first frame and middle frame in the content scrip. Then the content script converts them into PNG data URLs (compositeFrames) lossless format for better OCR accuracy. In additon, frames are downscaled to max 500px width and colour isolation is applied before the recognition:
+\begin{itemize}
+    \item White channel $(R,G,B > 200)$ → black-on-white
+    \item Black channel $(R,G,B < 55)$ → black-on-white
+\end{itemize}
+
+Tesseract processes each colour-isolated frame by analysing pixel patterns to identify character shapes, producing a raw text string. Following recognition, noise filtering is applied to remove OCR artefacts: words shorter than two characters are discarded, words of three or more characters containing no vowels are removed as likely recognition errors, and results where more than 40\% of words are short are discarded entirely as noise-dominated output.
+
+\section{Testing}
+All three systems were tested using the same Benchmark Protocol to ensure validity.
+\subsection{GIF Caption Accuracy}
+As discussed in §3.3.1, caption quality was evaluated using four standard metrics: BLEU, ROUGE-L, CIDEr, and METEOR. These metrics were computed using generated captions against the official TGIF test split using \texttt{pycocotools}, the standard evaluation library used in image captioning research. Each generated caption compared against all available human reference captions (TGIF provides up to 3 references per GIF for test split). All three models evaluated on the same official TGIF test split, which was used by Bhatnagar et al. (2021) that enables direct comparison between the baseline model and newly developed models.
+
+\subsection{Systems Latency}
+Latency Evaluation was done using the innitial Giphy-based React web app with 10 GIFs per page. This same test page was used to measure Page-to-accessible time for all three extensions that ensures controlled comparison. In total there are 51 runs per extension (1 warmup + 50 measured). The first (warmup) run is discarded as it includes cold model load which skews results due to way higher measurement dependent on the internet speed and total bytes downloaded. We only measure subsequent runs which use cached model to record the metrics Model load time (one-time, recorded from warmup), Frame extraction time per GIF, Inference time per GIF, OCR time per GIF, Wall-clock time per GIF (full round-trip including message passing), Page-to-accessible time (first GIF + all 10 GIFs). Each run draws a fresh random sample of 10 GIFs from Giphy, hence comparison is done at population level (n = 510 per configuration), not paired per stimulus. Results exported automatically as JSON and CSV per run.
+
+
+% =============================================================================
+% Chapter 5 — Results
+% Drop-in LaTeX for uwthesis. Required packages (add to preamble if missing):
+%   \usepackage{booktabs}   % \toprule / \midrule / \bottomrule, \addlinespace
+%   \usepackage{array}      % p{...} columns
+%   \usepackage{tabularx}   % X column type for auto-width text columns
+%   \usepackage{ragged2e}   % \RaggedRight (cleaner than raggedright in p{})
 %
-The {\it\TeX book}\cite{book}, {\it \LaTeX\ User's Guide}\cite{Lbook},
-and {\it The \LaTeX\ Companion}\cite{companion}
-thoroughly cover this topic.
- 
- 
-\section{Languages other than English}
- 
-Most \LaTeX\ implementations at the University are tailored
-for the English language.  However, \LaTeX\ will format many
-other languages.  Unfortunately, this author has never been successful in 
-learning more than a smattering of anything other than English.
-Consult your department or the Tex Users Group.
-\smallskip
-\begin{center}
-{\tt http://tug.org/},
-\end{center}
-\smallskip
-for assistance with non-English formatting.
+% Numbers updated from the second benchmark run (six paired configurations,
+% 50 measured runs per family, run 1 excluded for cold-download warm-up).
+% SmolVLM is now paired OCR/no-OCR and runs on webgpu-fp32 (not fp16).
+% =============================================================================
 
-Unusual characters can be defined via the
-font maker \hbox{\mffont METAFONT} (documented by Knuth\cite{Metafont}).
-The definitions are not trivial.
-Students who attempt to print a thesis with
-custom fonts may soon proclaim,
- 
-% Note.  This is not the ideal way to print Greek
-\medskip
-\begin{center}
-``$\mathaccent"7027\alpha\pi o\kern1pt\theta\alpha\nu\epsilon\hat\iota\nu$
-\ $\theta\acute\epsilon\lambda\omega$.''
- 
-\end{center}
- 
-% ========== Chapter 3
- 
-\chapter{The Thesis Unformatted}
- 
-This chapter describes the uwthesis class (\texttt{uwthesis.cls},
-version dated 2014/11/13)
-in detail 
-and shows how it was used to format the thesis.
-A working knowledge of Lamport's \LaTeX\ manual\cite{Lbook} is assumed.
- 
-\section{The Control File}
- 
-The source to this sample thesis is a single file
-only because ease of distribution was a concern.
-You should not do this.  Your task will be much easier if you
-break your thesis into several files:  a file for the preliminary pages,
-a file for each chapter,  one for the glossary, and one for each
-appendix.  Then use a control file to tie them all together.
-This way you can edit and format parts of your thesis much more
-efficiently.
- 
-Figure~\ref{control-file} shows a control file that
-might have produced this thesis.
-It sets the document style, with options and parameters,
-and formats the various parts of the thesis---%
-but contains no text of its own.
- 
- 
-%  control file caption and figure
-%
-%
-\begin{figure}[p]
- \begin{fullpage}
-  \uwsinglespace
-  \begin{verbatim}
-    % LaTeX thesis control file
- 
-    \documentclass [11pt, proquest]{uwthesis}[2014/11/13]
- 
-    \begin{document}
- 
-    % preliminary pages
-    %
-    \prelimpages
-    \include{prelim}
- 
-    % text pages
-    %
-    \textpages
-    \include{chap1}
-    \include{chap2}
-    \include{chap3}
-    \include{chap4}
- 
-    % bibliography
-    %
-    \bibliographystyle{plain}
-    \bibliography{thesis}
- 
-    % appendices
-    %
-    \appendix
-    \include{appxa}
-    \include{appxb}
- 
-    \include{vita} 
-    \end{document}
-  \end{verbatim}
-  \caption[A thesis control file]%
-   {\narrower A thesis control file ({\tt thesis.tex}).
-   This file is the input to \LaTeX\ that will produce a
-   thesis.  It contains no text, only commands which
-   direct the formatting of the thesis.
-   }
-  \label{control-file}
- \end{fullpage}
-\end{figure}
- 
-The first section, from the \verb"\documentclass" to
-the \verb"\begin{document}", defines the document class and options.
-This sample thesis specifies the \texttt{proquest} style, which is now
-required by the Graduate School and is the default.  
-Two other, now dated, other styles are available:  \verb"twoside", which is similar but 
-produces a wider binding margin and is more suitable for paper printing; and
-\verb"oneside", which is really old fashoned.
-This sample also specified a font size
-of 11 points. 
-Possible font size options are: \verb"10pt", \verb"11pt", and \verb"12pt".
-Default is 12 points, which is the preference
-of the Graduate School. If you choose a smaller size be sure to
-check with the Graduate School for acceptability.  The smaller fonts
-can produce very small sub and superscripts.
+\chapter{Results}
+\label{ch:results}
 
-Include most additional formatting packages with \verb"\usepackage",
-as describe by Lamport\cite{Lbook}.  The one exception to this
-rule is the \verb"natbib" package.  Include it with the \verb"natbib"
-document option.
- 
-Use the \verb"\includeonly" command to format only a part of your
-thesis.  See Lamport\cite[sec. 4.4]{Lbook} for usage and limitations.
+\sloppy
 
- 
-\section{The Text Pages}
- 
-A chapter is a major division of the thesis.  Each chapter begins
-on a new page and has a Table of Contents entry.
- 
-\subsection{Chapters, Sections, Subsections, and Appendices}
- 
- 
-Within the chapter title use a \verb"\\" control sequence to separate lines
-in the printed title (recall Figure \ref{start-2}.).
-The \verb"\\" does not affect the Table of Contents entry.
- 
-Format appendices just like chapters.
-The control sequence \verb"\appendix" instructs \LaTeX\ to
-begin using the term `Appendix' rather than `Chapter'.
- 
- 
-Specify sections and subsections of a chapter 
-with  \verb"\section" and \verb"\subsection", respectively.
-In this thesis chapter and section
-titles are written to the table of contents.
-Consult Lamport\cite[pg. 176]{Lbook} to see which
-subdivisions of the thesis can be written to the table of contents.
-The \verb"\\" control sequence is not permitted in section and
-subsection titles.
- 
- 
-\subsection{Footnotes}
- 
-\label{footnotes}
- Footnotes format as described in the \LaTeX\ book.  You can also
- ask for end-of-chapter or end-of-thesis notes.
- The thesis class will automatically set these up if
- you ask for the document class option \texttt{chapternotes}
- or \texttt{endnotes}.  
- 
-If selected, chapternotes will print automatically.  If you choose
-endnotes however you must explicitly indicate when to print the notes 
-with the command \verb"\printendnotes".  See the style guide for
-suitable endnote placement.  
+\section{Configurations and Metrics}
+\label{sec:configs-metrics}
 
-\subsection{Figures and Tables}
-Standard \LaTeX\ figures and tables, see Lamport\cite[sec.~C.9]{Lbook},
-normally provide the most convenient means to position the figure.
-Full page floats and facing captions are exceptions to this rule.
+This chapter answers the two research questions stated in \S1.4:
 
-If you want a figure or table to occupy a full page enclose the
-contents in a \texttt{fullpage} environment.  
-See figure~\ref{facing-caption}.
+\begin{itemize}
+  \item \textbf{RQ1} --- How does the captioning model's size affect the GIF website's load latency?
+  \item \textbf{RQ2} --- How does the captioning model's size affect the GIF caption's accuracy?
+\end{itemize}
 
-\subsubsection{Facing pages}
-Facing page captions are an artifact of traditional, dead-tree printing,
-where a left-side (even) page faces a right-side (odd) page.
+Both questions are addressed by varying the captioning model architecture (the independent variable as defined in \S3.3.1) and measuring the dependent variables defined in \S3.3.2: page-to-accessible time for RQ1, and the four standard caption-quality metrics for RQ2.
 
-In the \texttt{twoside} style, a facing caption
-is full page caption for a full page figure or table
-and should face the illustration to which it refers.
-You must explicitly format both pages. 
-The caption part appears on an even page
-(left side) and the figure or table
-comes on the following odd page (right side).
-Enclose the float contents for the caption 
-in a \texttt{leftfullpage} environment,
-and enclose the float contents for the figure or table 
-in a \texttt{fullpage} environment.
-The first page (left side) contains the caption. The second page
-(right side) could be left blank.  A picture or graph might be pasted onto
-this space. See figure~\ref{facing-caption}.
+\subsection{Configurations under test}
+\label{subsec:configs}
+
+Three deployable configurations were benchmarked, each in paired OCR-enabled (+OCR) and OCR-disabled (no OCR) variants. These three configurations span an order of magnitude in parameter count (16.8\,M $\to$ 278\,M) and use three different deployment backends, so observed differences in latency or caption quality reflect the joint effect of model size and backend rather than architecture alone. This is the controlled framing required by RQ1 and RQ2.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Configurations evaluated, summarised from \S3.2.1 and Table~3.1. Parameters refer to the deployed forward-pass weights.}
+\label{tab:results-configs}
+\begin{tabularx}{\textwidth}{@{}l|rr|l|X@{}}
+\toprule
+Configuration & Params & Frames & Backend & Frame strategy \\
+\midrule
+CNN-LSTM (retrained) & 16.8\,M & 16 & WASM        & Sequential 16-frame BiLSTM \\
+ViT-GPT2 TGIF-FT     & 278\,M  & 6  & WebGPU      & 3$\times$2 grid, single pass \\
+SmolVLM-256M TGIF-FT & 256\,M  & 16 & WebGPU-fp32 & 4$\times$4 grid, single pass \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 
-\begin{figure}[t]
-\uwsinglespace
-\begin{verbatim}
-     \begin{figure}[p]% the left side caption
-       \begin{leftfullpage}
-         \caption{ . . . }
-       \end{leftfullpage}
-     \end{figure}
-     \begin{figure}[p]% the right side space
-       \begin{fullpage}
-          . . .
-          ( note.. no caption here )
-       \end{fullpage}
-     \end{figure}
-\end{verbatim}
-\caption[Generating a facing caption page]{This text would create a
-  double page figure in the two-side styles. }
-\label{facing-caption}
-\end{figure}
- 
-You can use these commands with the \texttt{proquest} style, but they have little
-effect on online viewing.
- 
- 
-\subsection{Horizontal Figures and Tables}
-Figures and tables may be formatted horizontally
-(a.k.a.\ landscape) as long as their captions appear
-horizontal also.  \LaTeX\ will format landscape material for you.
 
-Include the \texttt{rotating} package 
-\begin{demo}
-\\usepackage[figuresright]\{rotating\}
-\end{demo}
-and read the documentation that comes with the package. 
+A secondary axis featuring \textbf{OCR enabled vs.\ disabled} (tesseract.js, see \S4.4) was recorded for all three models. OCR is not part of either research question; it is reported as a diagnostic probe whose per-GIF cost helps locate the bottleneck within each pipeline. For caption-quality comparisons, an external \textbf{Apoorva CNN-LSTM (original)} baseline is included from the published numbers in Bhatnagar~\&~Chen (2021).
 
-Figure~\ref{sideways} is an example of how a landscape
-table might be formatted. 
+\subsection{Dependent variables and stage decomposition}
+\label{subsec:dvs}
 
-\begin{figure}[t]
-\uwsinglespace
-\begin{verbatim}
-     \begin{sidewaystable}
-         ...
-         \caption{ . . . }
-     \end{sidewaystable}
-\end{verbatim}
-\caption[Generating a landscape table]{This text would create a
-  landscape table with caption.}
-\label{sideways}
-\end{figure}
- 
+The dependent variables follow \S3.3.2 and Table~3.2. \textbf{Page-to-accessible time} is the primary speed DV (RQ1); the four caption-quality metrics are the primary quality DVs (RQ2). For each GIF the speed metric is decomposed into its stages so that the bottleneck within each pipeline can be identified (a decomposition reported diagnostically alongside the primary DV but not redefining it).
 
+\begin{table}[htbp]
+\centering
+\small
+\caption{Speed dependent variable and its diagnostic stage decomposition. Per-GIF means are over $n=500$ observations (50 measured runs $\times$ 10 GIFs); page-level means are over $n=50$ runs. Run~1 of each family is discarded as a cold-download warm-up.}
+\label{tab:speed-metrics}
+\begin{tabularx}{\textwidth}{@{}>{\RaggedRight\arraybackslash}p{3.1cm}|>{\RaggedRight\arraybackslash}p{1.6cm}|>{\RaggedRight\arraybackslash}X@{}}
+\toprule
+Metric & Scope & Definition \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Primary DV (RQ1)}} \\
+\midrule
+Page to all accessible & per page & Wall time from page load until all 10 GIFs on the test page have been captioned and their alt/aria-label attributes set. The accessibility-adapted analogue of Time to Interactive (\S3.3.2). \\
+\addlinespace[2pt]
+First GIF accessible & per page & Wall time from page load until the first caption is rendered. Reported alongside page-to-all to distinguish progressive (streaming) from atomic delivery. \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Diagnostic decomposition (per-GIF stages)}} \\
+\midrule
+Frame extraction & per GIF & Time to decode the GIF and sample $k$ frames (16 for CNN-LSTM and SmolVLM; 6 for ViT-GPT2 TGIF-FT). \\
+\addlinespace[2pt]
+Captioning inference & per GIF & Neural-network forward pass(es). A single pass on the composite image for the grid models; sequential 16-frame processing for CNN-LSTM. \\
+\addlinespace[2pt]
+OCR & per GIF & Time spent in tesseract.js when enabled. May overlap with captioning inference depending on the pipeline. \\
+\addlinespace[2pt]
+Total per GIF & per GIF & End-to-end per-GIF wall time, sum or maximum of the above stages. \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{One-time and diagnostic}} \\
+\midrule
+Model load & one-time & Time to fetch and initialise the model on first visit. Recorded from run~1 and reported separately, as it is a first-visit cost rather than steady-state latency. \\
+\addlinespace[2pt]
+OCR detection rate & per page & Fraction of GIFs in which tesseract.js extracted any text. \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
-\subsection{Figure and Table Captions}
-Most captions are formatted with the \verb"\caption" macro as described 
-by Lamport\cite[sec. C.9]{Lbook}. 
-The uwthesis class extends this macro to allow
-continued figures and tables, and to provide multiple figures and
-tables with the same number, e.g., 3.1a, 3.1b, etc.
- 
-To format the caption for the first part of
-a figure or table that cannot fit
-onto a single page use the standard form:
-\begin{demo}
-\\caption[\textit{toc}]\{\textit{text}\}
-\end{demo}
-To format the caption for the subsequent parts of 
-the figure or table 
-use this caption:
-\begin{demo}
-\\caption(-)\{(continued)\}
-\end{demo}
-It will keep the same number and the text of the caption will be 
-{\em(continued)}.
+\begin{table}[htbp]
+\centering
+\small
+\caption{Caption-quality dependent variables (RQ2), as defined in \S3.3.2 and Table~3.2. All four metrics are computed on the TGIF test split against all available human references using \texttt{pycocoevalcap}, the same protocol used by Bhatnagar~\&~Chen (2021). BLEU, ROUGE-L, and METEOR lie in $[0,1]$; CIDEr is unbounded but typically lies in $[0,\sim\!10]$. Higher is better in all cases.}
+\label{tab:quality-metrics}
+\begin{tabularx}{\textwidth}{@{}>{\RaggedRight\arraybackslash}p{2.2cm}|>{\RaggedRight\arraybackslash}X@{}}
+\toprule
+Metric & What it captures \\
+\midrule
+BLEU-$n$  & Modified $n$-gram precision against the references with a brevity penalty for short outputs. Reported for $n \in \{1,2,3,4\}$. Sensitive to exact word and phrase overlap; punishes paraphrase. \\
+\addlinespace[2pt]
+ROUGE-L   & F-measure based on the longest common subsequence between hypothesis and reference. Rewards recall of reference content in order without requiring contiguous matching. \\
+\addlinespace[2pt]
+METEOR    & Unigram F-measure with stem and synonym matching plus a fragmentation penalty. More tolerant of paraphrase than BLEU. \\
+\addlinespace[2pt]
+CIDEr     & TF-IDF-weighted $n$-gram consensus across multiple references. Down-weights common phrases and rewards $n$-grams that recur across references for the same GIF; the most discriminative of the four for captioning. \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
-To format the caption for the first part of
-a multi-part figure or table
-use the format:
-\begin{demo}
-\\caption(a)[\textit{toc}]\{\textit{text}\}
-\end{demo}
-The figure or table will be lettered (with `a') as well as numbered.
-To format the caption for the subsequent parts of 
-the multi-part figure or table
-use the format:
-\begin{demo}
-\\caption(\textit{x})\{\textit{text}\}
-\end{demo}
-where {\em x} is {\tt b}, {\tt c}, \ldots.
-The parts will be lettered (with `b', `c', \ldots).
+\subsection{Mapping metrics to research questions}
+\label{subsec:rq-map}
 
-If you want a normal caption, but don't want a ToC entry:
-\begin{demo}
-\\caption()\{\textit{text}\}
-\end{demo}
-Note that the caption number will increment.  You would normally use this 
-only to leave an entire chapter's captions off the ToC.
+\begin{table}[htbp]
+\centering
+\small
+\caption{Mapping of dependent variables to research questions.}
+\label{tab:rq-map}
+\begin{tabularx}{\textwidth}{@{}l|>{\RaggedRight\arraybackslash}p{4cm}|>{\RaggedRight\arraybackslash}X@{}}
+\toprule
+RQ & Primary DV & Diagnostic / supporting \\
+\midrule
+RQ1 (size $\to$ latency)  & Page to all accessible       & First GIF accessible; per-GIF stage decomposition; model load \\
+\addlinespace[2pt]
+RQ2 (size $\to$ accuracy) & BLEU, ROUGE-L, METEOR, CIDEr & Caption length distribution; OCR contribution to caption text \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
+\newpage
+\subsection{Notes on protocol and reporting conventions}
+\label{subsec:protocol-notes}
 
-\subsection{Line spacing}
+\begin{itemize}
+  \item \textbf{Sample size.} Each configuration aggregates 50 measured runs $\times$ 10 GIFs $=$ 500 per-GIF observations. The 51-run figure stated in \S4.5.2 includes the warm-up; this chapter reports steady-state results only.
+  \item \textbf{Run~1 excluded.} As specified in \S4.5.2, run~1 of every family captures the cold model download from the network and is discarded.
+  \item \textbf{Stimulus disjointness.} Latency benchmarks draw a fresh random sample of 10 GIFs per run from Giphy; caption-quality evaluation uses the official TGIF test split. The two evaluations therefore measure different stimulus distributions and should not be merged into per-stimulus comparisons.
+  \item \textbf{SmolVLM browser deployment.} \S3.2.1 and \S4.3.3 note that the fine-tuned Idefics3 architecture is not currently exportable to ONNX. The SmolVLM latency figures reported here use the base SmolVLM-256M ONNX weights served via WebGPU-fp32 with the same 4$\times$4 grid input. Because LoRA adapters do not change forward-pass cost, this is a faithful estimate of the deployment latency the fine-tuned model would incur once tooling support lands.
+  \item \textbf{Testing on GifTestBenchWebApp.}\footnote{\url{https://github.com/Patricijia/GIFreader/tree/main/GifTestBenchWebApp}}, The entire testin was done on a React single-page application originally developed by Bhatnagar \& Chen (2021) for evaluating the cloud-API CNN-LSTM extension. The page renders a fixed grid of 10 animated GIFs fetched live from the Giphy API, with a fresh random sample drawn on every page refresh.  Re-using Apoorva's original harness rather than building a new one ensures that the page-to-accessible times reported here are directly comparable to the published 47\,s cloud-API baseline; any latency difference between configurations is attributable to the extension under test, not to a change in the test page.
+\end{itemize}
 
-Normally line spacing will come out like it should. However, the 
-ProQuest style allows single spacing in certain situations:
-figure content, some lists, and etc.
-Use \verb"\uwsinglespace" to switch to single spacing within
-a \verb"\begin{}" and \verb"\end{}" block.
-The code examples in this document does this. 
+\subsection{Baseline and improvement targets}
+\label{subsec:targets}
 
-\section{The Preliminary Pages}
- 
-These are easy to format only because they are relatively invariant
-among theses.  Therefore the difficulties have already been encountered
-and overcome by \LaTeX\ and the thesis document classes.
+The thesis plan defined a baseline and three improvement targets for the page-to-accessible metric, taking Apoorva's cloud-API CNN-LSTM extension as the reference point. The targets are reproduced in Table~\ref{tab:targets} so that the results in \S\ref{sec:targets-eval} can be evaluated against the project's stated goals.
 
-Start with the definitions that describe your thesis.
-This sample thesis was printed with the parameters:
-
-\begin{demo}
-\\Title\{The Suitability of the \\LaTeX\\ Text Formatter\\\\
-   for Thesis Preparation by Technical and\\\\
-   Non-technical Degree Candidates\}
-\\Author\{Jim Fox\}
-\\Program\{IT Infrastructure\}
-\\Year\{2012\}
-
-\\Chair\{Name of Chairperson\}\{title\}\{Chair's department\}
-\\Signature\{First committee member\}
-\\Signature\{Next committee member\}
-\\Signature\{etc\}
-
-\end{demo}
- 
-Use two or more \verb"\Chair" lines if you have co-chairs.
- 
-\subsection{Copyright page}
-Print the copyright page with \verb"\copyrightpage".
-
-\subsection{Title page}
-Print the title page with \verb"\titlepage".
-The title page of this thesis was printed with%
- 
-\begin{demo}
-\\titlepage
-\end{demo}
- 
-You may change default text on the title page with these
-macros.  You will have to redefine \verb"\Degreetext", for instance,
-if you're writing a Master's thesis instead of a dissertation.\footnote{If you use these they can
-be included with the other information before \\copyrightpage".}
-
-\begin{list}{}{\itemindent\parindent\itemsep0pt
-   \def\makelabel#1{\texttt{\char`\\#1}\hfill}\uwsinglespace}
-\item[Degree\char`\{{\it degree name}\char`\}]
-   defaults to ``Doctor of Philosophy''
-\item[School\char`\{{\it school name}\char`\}] defaults to
-``University of Washington''
-\item[Degreetext\char`\{{\it degree text}\char`\}] defaults to
-``A dissertation submitted \ldots''
-\item[textofCommittee\char`\{{\it committee label}\char`\}] defaults to
-``Reading Committee:''
-\item[textofChair\char`\{{\it chair label}\char`\}] defaults to
-``Chair of the Supervisory Committee:''
-\end{list}
-
-These definitions must appear \underline{before} the \verb"\titlepage" command.
-
- 
-\subsection{Abstract}
-Print the
-abstract with \verb"\abstract".
-It has one argument, which is the text of the abstract.
-All the names have already been defined.
-The abstract of this thesis was printed with
- 
-\begin{demo}
-\\abstract\{This sample . . . `real' dissertation.\}
-\end{demo}
- 
- 
-\subsection{Tables of contents}
-Use the standard \LaTeX\ commands to format these items.
- 
- 
-\subsection{Acknowledgments}
-Use the \verb"\acknowledgments" macro to format the acknowledgments page.
-It has one argument, which is the text of the acknowledgment.
-The acknowledgments of this thesis was printed with
- 
-\begin{demo}
-\\acknowledgments\{The author wishes . . . \{\\it il miglior fabbro\}.\\par\}\}
-\end{demo}
- 
- 
-\subsection{Dedication}
-Use the \verb"\dedication" macro to format the dedication page.
-It has one argument, which is the text of the dedication.
- 
-\subsection{Vita}
-Use the \verb"\vita" macro to format the curriculum vitae.
-It has one argument, which chronicles your life's accomplishments.
-
-Note that the Vita is not really a preliminary page.
-It appears at the end of your thesis, just after the appendices.
- 
- 
-%%  
-%% \section{Customization of the Macros}
-%%  
-%% Simple customization, including 
-%% alteration of default parameters,  changes to dimensions,
-%% paragraph indentation, and margins, are not too difficult.
-%% You have the choice of modifying the class file ({\tt uwthesis.cls})
-%% or loading
-%% one or more personal style files to customize your thesis.
-%% The latter is usually most convenient, since you do not need
-%% to edit the large and complicated class file.
-%% 
- 
+\begin{table}[htbp]
+\centering
+\small
+\caption{Baseline and improvement targets for page-to-accessible time, taken from the original thesis plan. The baseline is the cloud-API CNN-LSTM extension by Bhatnagar~\&~Chen (2021).}
+\label{tab:targets}
+\begin{tabularx}{\textwidth}{@{}l|c|c|>{\RaggedRight\arraybackslash}X@{}}
+\toprule
+Tier & Page to accessible & Improvement vs.\ baseline & Factors considered \\
+\midrule
+Baseline (Apoorva cloud)         & 47.0\,s            & ---       & cloud API; original architecture \\
+Minimum target                   & 35.2\,s            & $-$25\%   & architecture only \\
+Medium target                    & 23.5\,s            & $-$50\%   & architecture $+$ deployment \\
+Aspirational target              & 23.5\,s            & $-$50\%   & architecture $+$ deployment \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 
-% ========== Chapter 4
- 
-\chapter{Running \LaTeX\\
-  ({\it and printing if you must})}
- 
- 
-From a given source \TeX\ will produce exactly the same document
-on all computers and, if needed, on all printers.  {\it Exactly the same}
-means that the various spacings, line and page breaks, and
-even hyphenations will occur at the same places.
+\section{CNN-LSTM: OCR vs.\ no-OCR}
+\label{sec:cnnlstm-results}
 
-How you edit your text files and run \LaTeX\ varies
-from system to system and depends on your personal preference.
 
-\section{Running}
 
-The author is woefully out of his depth where 
-\TeX\ on Windows is concerned.  Google would be his resource.
-On a linux system he types
+\begin{table}[htbp]
+\centering
+\small
+\caption{CNN-LSTM on WASM: a preprocessing-dominated pipeline where OCR more than doubles total per-GIF time. Per-GIF means $n=500$; page-level means $n=50$. Run~1 excluded.}
+\label{tab:cnnlstm}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l|rr|r}
+\toprule
+Stage & no OCR & +OCR & $\Delta$ \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Per GIF (ms)}} \\
+\midrule
+Frame extraction      & 4{,}048 & 6{,}092 & $+$2{,}044 \\
+Captioning inference  & 844     & 845     & $+$1 \\
+OCR                   & ---     & 6{,}498 & $+$6{,}498 \\
+\addlinespace[2pt]
+\textbf{Total per GIF} & \textbf{4{,}891} & \textbf{12{,}590} & \textbf{$+$7{,}699 ($+$157\%)} \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Page-level UX (ms)}} \\
+\midrule
+First GIF accessible   & 1{,}087 & 11{,}840 & $+$10{,}753 \\
+Page to all accessible & 8{,}725 & 13{,}866 & $+$5{,}141 \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{One-time and diagnostic}} \\
+\midrule
+Model load (one-time)  & 389     & 380      & --- \\
+OCR detection rate     & ---     & 40\%     & --- \\
+\bottomrule
+\end{tabular*}
+\end{table}
 
-\begin{demo}
-\$\ pdflatex uwthesis
-\end{demo}
+In the CNN-LSTM \footnote{EfficientNet+BiLSTM, WASM backend, 16 frames per GIF.} architecture captioning inference is essentially free (0.85\,s on WASM). When OCR is enabled it consumes 52\% of total per-GIF runtime (6.5\,s out of 12.6\,s) and frame extraction another 48\%. The neural model contributes less than 7\%. Adding OCR more than doubles total time ($+$157\%), meaning that OCR is the bottleneck in the system. In addition this CNN-LSTM architecture consumes less resources due to WASM which is highly stable; page-level wall-clock standard deviation across the 50 runs is 36--127\,ms. Cold-download exclusion has negligible effect --- WASM does not show the cold-start variance characteristic of WebGPU.
+\newpage
 
-and it generally works.
+\section{ViT-GPT2 TGIF-FT: OCR vs.\ no-OCR}
+\label{sec:vitgpt2-results}
 
- 
-\section{Printing}
- 
-All implementations of \TeX\ provide the option of {\bf pdf} output,
-which is all the Graduate School requires.  Even if you intend to
-print a copy of your thesis create a 
-{\tt pdf}.  It will print most anywhere.
+
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{ViT-GPT2 TGIF-FT on WebGPU: an inference-dominated pipeline where the 3$\times$2 grid composition lets OCR overlap with captioning, capping its added cost at $+$17\%. Per-GIF means $n=500$; page-level means $n=50$. Run~1 excluded.}
+\label{tab:vitgpt2-tgif}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l|rr|r}
+\toprule
+Stage & no OCR & +OCR & $\Delta$ \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Per GIF (ms)}} \\
+\midrule
+Frame extraction      & 1{,}193 & 2{,}189 & $+$996 \\
+Captioning inference  & 5{,}931 & 6{,}137 & $+$206 \\
+OCR                   & ---     & 6{,}137 & $+$6{,}137 \\
+\addlinespace[2pt]
+\textbf{Total per GIF} & \textbf{7{,}124} & \textbf{8{,}326} & \textbf{$+$1{,}202 ($+$17\%)} \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Page-level UX (ms)}} \\
+\midrule
+First GIF accessible   & 7{,}013  & 8{,}249  & $+$1{,}236 \\
+Page to all accessible & 7{,}162  & 8{,}358  & $+$1{,}196 \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{One-time and diagnostic}} \\
+\midrule
+Model load (one-time)  & 33{,}855 & 23{,}221 & --- \\
+OCR detection rate     & ---      & 50\%     & --- \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+In the ViT-GPT2 \footnote{Fine-tuned \texttt{Patricijia/\allowbreak vitgpt2-\allowbreak gif-\allowbreak descriptor}, WebGPU backend, 6 frames composed into a 3$\times$2 grid (single forward pass).} architecture OCR adds only $+$17\% to total per-GIF time. The grid-composition strategy makes captioning the dominant cost (5.9\,s, 83\% of no-OCR total), with frame extraction reduced to 1.2\,s.
+
+\emph{First} and \emph{all-accessible} differ by less than 200\,ms --- the model processes the full batch nearly atomically, unlike CNN-LSTM where results stream in over several seconds. OCR runs concurrently with captioning inference: although OCR itself takes $\sim$6.1\,s per GIF when enabled, the \emph{additional} wall-clock cost is only $\sim$1.2\,s, because most of that work overlaps with the already-expensive forward pass.
+
+\newpage
+
+\section{SmolVLM TGIF-FT: OCR vs.\ no-OCR}
+\label{sec:smolvlm-results}
+
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{SmolVLM TGIF-FT on WebGPU-fp32: the 256M-parameter forward pass dominates so completely (15\,s per GIF) that OCR runs entirely hidden in its shadow --- net OCR overhead is within measurement noise. Per-GIF means $n=500$; page-level means $n=50$. Run~1 excluded.}
+\label{tab:smolvlm}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l|rr|r}
+\toprule
+Stage & no OCR & +OCR & $\Delta$ \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Per GIF (ms)}} \\
+\midrule
+Frame extraction      & 3{,}061  & 3{,}060  & $-$1 \\
+Captioning inference  & 14{,}966 & 14{,}714 & $-$252 \\
+OCR                   & ---      & 1{,}372  & $+$1{,}372 \\
+\addlinespace[2pt]
+\textbf{Total per GIF} & \textbf{18{,}462} & \textbf{18{,}220} & \textbf{$-$242 ($-$1.3\%)} \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Page-level UX (ms)}} \\
+\midrule
+First GIF accessible   & 18{,}512  & 18{,}257  & $-$255 \\
+Page to all accessible & 184{,}662 & 182{,}248 & $-$2{,}414 \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{One-time and diagnostic}} \\
+\midrule
+Model load (one-time)  & 27{,}760 & 2{,}120  & --- \\
+OCR detection rate     & ---      & 40\%     & --- \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+SmolVLM's 256M-parameter \footnote{SmolVLM-\allowbreak 256M-\allowbreak Instruct 256M parameters, WebGPU-fp32, 16 frames composed into a 4$\times$4 grid at 224\,px per frame (908$\times$908 composite, single forward pass).} transformer dominates the pipeline at $\sim$15\,s per forward pass. Frame extraction (3.1\,s) is the next contributor. OCR (1.4\,s when enabled) runs concurrently with the forward pass and is fully concealed within it: the paired OCR/no-OCR comparison shows a net $-$1.3\% difference, well within run-to-run noise. Of the three configurations, this is the only one where OCR is genuinely \emph{free} rather than merely cheap.
+SmolVLM processes its 10-GIF batch \emph{sequentially}: first GIF accessible at $\sim$18.5\,s, last at $\sim$184\,s. A full result page takes over \emph{three minutes} to populate --- 26$\times$ longer than ViT-GPT2 TGIF-FT's 7.2\,s (no OCR) and 22$\times$ longer than its $+$OCR variant. This is the deployment cost of running a 256M-parameter transformer in fp32 in the browser; switching to fp16 (when available without breaking the fine-tuned weights) would be expected to recover a meaningful fraction of this cost.
+\newpage
+
+
+\section{Cross-model latency comparison}
+\label{sec:cross-model-latency}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Three-model latency summary side by side: CNN-LSTM is preprocessing-bound, ViT-GPT2 TGIF-FT and SmolVLM are inference-bound at different scales. Per-GIF means $n=500$; page-level means $n=50$. Run~1 excluded for all families. All values in milliseconds. ``First acc.''~$=$~first GIF accessible; ``All acc.''~$=$~page to all accessible.}
+\label{tab:cross-model}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l|rrrr|rr}
+\toprule
+Configuration & Total/GIF & Frame extr. & Inference & OCR & First acc. & All acc. \\
+\midrule
+CNN-LSTM, no OCR             & 4{,}891  & 4{,}048 & 844      & ---     & 1{,}087  & 8{,}725 \\
+CNN-LSTM, +OCR               & 12{,}590 & 6{,}092 & 845      & 6{,}498 & 11{,}840 & 13{,}866 \\
+\midrule
+ViT-GPT2 TGIF-FT, no OCR     & 7{,}124  & 1{,}193 & 5{,}931  & ---     & 7{,}013  & 7{,}162 \\
+ViT-GPT2 TGIF-FT, +OCR       & 8{,}326  & 2{,}189 & 6{,}137  & 6{,}137 & 8{,}249  & 8{,}358 \\
+\midrule
+SmolVLM TGIF-FT, no OCR      & 18{,}462 & 3{,}061 & 14{,}966 & ---     & 18{,}512 & 184{,}662 \\
+SmolVLM TGIF-FT, +OCR        & 18{,}220 & 3{,}060 & 14{,}714 & 1{,}372 & 18{,}257 & 182{,}248 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Per-model bottleneck verdict, derived from the inference share of total no-OCR time.}
+\label{tab:bottleneck}
+\begin{tabularx}{\textwidth}{@{}l|c|c|>{\RaggedRight\arraybackslash}X@{}}
+\toprule
+Model & Inference \% & OCR overhead & Bottleneck \\
+\midrule
+CNN-LSTM         & 17\% & $+$157\% & preprocessing (frame extraction $+$ OCR) \\
+ViT-GPT2 TGIF-FT & 83\% & $+$17\%  & captioning inference \\
+SmolVLM TGIF-FT  & 81\% & $-$1\%   & captioning inference (OCR fully concealed) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{The three-way contrast.} CNN-LSTM is preprocessing-dominated (the model is tiny, so anything else dominates). Both transformer-based models are inference-dominated, but at very different scales: ViT-GPT2 TGIF-FT inferences in $\sim$6\,s, SmolVLM in $\sim$15\,s. The decisive deployment difference, however, is \textbf{batch handling}: ViT-GPT2 TGIF-FT delivers all 10 captions within $\sim$150\,ms of each other (effectively atomic), while SmolVLM serialises them across more than three minutes.
+
+\paragraph{OCR overhead scales inversely with model cost.} The OCR pass itself is roughly constant in pure work, but its observed per-GIF cost falls as captioning inference rises and absorbs more of the overlap: $+$157\% on CNN-LSTM (where the captioner is essentially free), $+$17\% on ViT-GPT2 TGIF-FT, and $-$1\% (within noise) on SmolVLM. The same OCR feature that breaks CNN-LSTM's responsiveness is genuinely free on SmolVLM --- a counter-intuitive but useful observation for deployment planning.
+
+
+\newpage 
+\section{Caption quality (TGIF evaluation)}
+\label{sec:caption-quality}
+
+Captions were evaluated on the TGIF test split against all human references using \texttt{pycocoevalcap}, following the protocol in \S4.5.1.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{TGIF test-set caption quality across four models: SmolVLM-256M leads on every metric; the re-trained CNN-LSTM closely tracks Apoorva's published baseline; ViT-GPT2 TGIF-FT trails on quality despite its latency advantage. Best per metric in \textbf{bold}.}
+\label{tab:quality}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l|r|cccc|c|c|c}
+\toprule
+Model & $n$ & B-1 & B-2 & B-3 & B-4 & R-L & MET & CIDEr \\
+\midrule
+Apoorva CNN-LSTM (orig.)         & ---      & 0.530          & ---            & ---            & ---            & 0.390          & 0.203          & 0.309 \\
+ViT-GPT2 TGIF-FT (ours)          & 11{,}166 & 0.367          & 0.221          & 0.132          & 0.082          & 0.340          & ---            & 0.145 \\
+CNN-LSTM Retrained (ours)        & 11{,}360 & 0.495          & 0.308          & 0.193          & 0.113          & 0.383          & 0.164          & 0.241 \\
+SmolVLM-256M TGIF-trained (ours) & 11{,}166 & \textbf{0.597} & \textbf{0.426} & \textbf{0.297} & \textbf{0.203} & \textbf{0.458} & \textbf{0.227} & \textbf{0.569} \\
+\bottomrule
+\multicolumn{9}{@{}l}{\scriptsize B-$n$ $=$ BLEU-$n$; R-L $=$ ROUGE-L; MET $=$ METEOR.} \\
+\end{tabular*}
+\end{table}
+
+
+SmolVLM-256M TGIF-trained leads on every metric. It improves over Apoorva's published baseline by $+6.7$ BLEU-1, $+6.8$ ROUGE-L, $+2.4$ METEOR, and $+26.0$ CIDEr points. The CIDEr lead (0.569 vs.\ 0.309) is especially large --- CIDEr rewards consensus with multiple references and is the most sensitive of these metrics to genuine description quality.
+
+
+\section{Quality--speed trade-off}
+\label{sec:tradeoff}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Quality and speed read together: each row is a deployable point on the trade-off surface. No model dominates on every column.}
+\label{tab:tradeoff}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l|cc|rr}
+\toprule
+Model & BLEU-1 & CIDEr & Total ms/GIF & All accessible (ms) \\
+\midrule
+CNN-LSTM Retrained, no OCR & 0.495          & 0.241          & 4{,}891   & 8{,}725 \\
+CNN-LSTM Retrained, +OCR   & 0.495          & 0.241          & 12{,}590  & 13{,}866 \\
+\midrule
+ViT-GPT2 TGIF-FT, no OCR   & 0.367          & 0.145          & 7{,}124   & 7{,}162 \\
+ViT-GPT2 TGIF-FT, +OCR     & 0.367          & 0.145          & 8{,}326   & 8{,}358 \\
+\midrule
+SmolVLM TGIF-FT, no OCR    & \textbf{0.597} & \textbf{0.569} & 18{,}462  & 184{,}662 \\
+SmolVLM TGIF-FT, +OCR      & \textbf{0.597} & \textbf{0.569} & 18{,}220  & 182{,}248 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{No model dominates on all axes.} The trade-off implied by RQ1 and RQ2 is genuine:
+
+\begin{itemize}
+  \item \textbf{Best quality:} SmolVLM (BLEU-1 0.597, CIDEr 0.569), but $\sim$3-minute page time --- not viable for a responsive 10-GIF gallery, regardless of whether OCR is on or off.
+  \item \textbf{Best per-GIF latency on WebGPU:} ViT-GPT2 TGIF-FT (7.1\,s), with atomic batch delivery ($\sim$7.2\,s page time) and OCR effectively free, but the lowest quality of the three.
+  \item \textbf{Best all-round on CPU/WASM:} CNN-LSTM Retrained --- strong quality (BLEU-1 0.495, second only to SmolVLM), fastest no-OCR latency (4.9\,s), but OCR cost is prohibitive ($+$157\%). First-result latency without OCR ($\sim$1\,s) is the snappiest of all.
+\end{itemize}
+
+Each model serves a different deployment scenario: CNN-LSTM for low-end and CPU-only devices, ViT-GPT2 TGIF-FT for fast WebGPU, SmolVLM for offline / batch / quality-critical use.
+
+
+
+
+
+
+
+\chapter{Discussion \& Conclusions \& Future works}
+\section{Discussion}
+This section revisits the two research questions stated in §1.4 and interprets results providing the answers and insights.
+
+\subsection{RQ1: model’s size vs. website’s load latency.}
+Model size alone is a poor predictor of latency when the model size is already small, as there is no direct correlation between the GIF website’s load latency. Results indicate that the backend choice and batch-handling for small models dominate the website's load latency expressed in the page-to-accessible metric. For example, ViT-GPT2 (278M params) achieves 7.16s page-to-accessible, beating CNN-LSTM (16.8M params) at 8.73s with a 16× parameter increase that reduced latency. In this case, latency is governed by three coupled factors such as parameter count, backend (WASM vs WebGPU vs WebGPU-fp16), and frame strategy (sequential vs grid). Hence, RQ1's "model size" framing is too simple for the real time systems and therefore the real independent variable is the full deployment configuration.
+
+\subsection{RQ2: model’s size vs. accuracy.}
+Even though model size can be a determining factor in large language models, for the compact models architecture matters more than parameter count considering caption quality. Results indicate that SmolVLM-256M is better than ViT-GPT2-278M for GIF caption quality on every metric despite having fewer parameters (BLEU-1: 0.597 vs 0.367; CIDEr: 0.569 vs 0.145). In addition, the retrained CNN-LSTM (16.8M) beats ViT-GPT2 on BLEU-1 (0.495 vs 0.367) reflecting a tiny model surpassing a complex VLM model 16 time larger than its size. In our system it is evident that VLMs designed for multimodal pretraining performs better than encoder-decoder, regardless of parameter count.
+
+\subsection{The OCR shadow effect: a deployment principle}
+
+OCRs observed cost is inverse to captioning cost, not because OCR gets cheaper, but because expensive inference hides it. According to the results, OCR adds +157\% to CNN-LSTM total time, +17\% to ViT-GPT2, and -1\% to SmolVLM (within noise). This indicate that the OCR latency is approximately constant where variablity depends on how much OCR overlaps with the captioning forward pass. Hence, auxiliary on-device features (OCR, face detection, scene classification) integrated in the system become latency costeless when the primary model is expensive enough to absorb latency via concurrency. This inverts the usual assumption that expensive models cannot supplement afford extra work.
+
+
+\subsection{Limitations}
+The limitations of the research thesis are evident. These limitations map primarily to external validity (hardware, browser, and dataset scope), construct validity (the misalignment between caption-overlap metrics and accessibility utility), and internal validity (the SmolVLM artifact mismatch). Conclusion validity is supported by the per-GIF (n=500) and per-page (n=50) sample sizes reported in §4.5.2.
+{\setlength{\LTcapwidth}{\textwidth}
+\begin{longtable}{|p{2.6cm}|p{3.5cm}|p{9cm}|}
+\caption{Classification of identified limitations according to the Wohlin et al.~\cite{wohlin2012experimentation} taxonomy of threats to validity in empirical software engineering.}
+\label{tab:validity-threats} \\
+\hline
+\textbf{Limitation} & \textbf{Threat category} & \textbf{Justification} \\
+\hline
+\endfirsthead
+
+\multicolumn{3}{l}{\textit{Table \ref{tab:validity-threats} continued from previous page}} \\
+\hline
+\textbf{Limitation} & \textbf{Threat category} & \textbf{Justification} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{3}{r}{\textit{Continued on next page}} \\
+\endfoot
+
+\hline
+\endlastfoot
+
+Hardware scope & External validity & Latency measurements are drawn from a single hardware configuration (RTX 3080 Ti, Intel Core i9, 32~GB RAM). Generalization to the population of consumer devices used by assistive-technology users is not supported by the present sample. The relative ordering of configurations under WASM and WebGPU backends may not be preserved on hardware with reduced GPU throughput or memory bandwidth. \\
+\hline
+Browser scope & External validity & All measurements were obtained under Chromium 146. WebGPU implementations in Gecko-based (Firefox) and WebKit-based (Safari) browsers differ in maturity and feature coverage, hence the reported latencies and the WASM/WebGPU differential may not generalize across the browser population. \\
+\hline
+SmolVLM deployment & Internal validity & Latency measurements were obtained from the base ONNX-exported weights, whereas caption-quality measurements were obtained from the LoRA-fine-tuned weights, owing to the absence of ONNX export support for the Idefics3 architecture. Joint inferences about the configuration's position on the quality--latency trade-off surface rest on the assumption that LoRA adapters do not alter forward-pass cost. \\
+\hline
+Dataset age & External and construct validity & TGIF~\cite{li2016tgif} was collected in 2015. Distributional shift in GIF content and embedded-text conventions between 2015 and 2026 is plausible (external). If reference captions reflect 2015-era conventions, the BLEU, ROUGE-L, METEOR, and CIDEr metrics measure fidelity to a potentially outdated operationalization of caption quality (construct). \\
+\hline
+Contextual isolation of GIFs & Construct validity & The TGIF protocol treats each GIF as a self-contained stimulus with a context-free reference caption. In situ, GIFs are predominantly embedded within conversational or editorial context that materially determines their communicative function. The dependent variables in §3.3.2 therefore operationalize quality as pixel-level descriptive fidelity, while the construct of interest (caption utility for blind and low-vision users) is hypothesized to also depend on contextual integration. \\
+\hline
+\end{longtable}
+\section{Conclusion}
+\section{Future works}
+\subsection{Celebrity detection and familiar face detection}
+
 
 \printendnotes
 
